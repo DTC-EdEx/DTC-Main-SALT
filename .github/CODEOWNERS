@@ -1,0 +1,4 @@
+# Every change to core SALT needs approval from Trae or Wes.
+# Turn on "Require review from Code Owners" in the main branch rules for this to be enforced.
+# TODO: replace @WES-GITHUB-USERNAME with Wes's real GitHub username.
+*    @DurtschiDTCLSA @WES-GITHUB-USERNAME
