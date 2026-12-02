@@ -25,12 +25,12 @@
    <div class="salt-page salt-program-plumbing"> */
 
 :root {
-    /* Plumbing: default colors (pages with no program class) */
+    /* Plumbing Apprenticeship: default colors (pages with no program class) */
     --salt-primary: #144992;
     --salt-secondary: #b32839;
     --salt-light: #c3d3e8;
     --salt-pale: #eaf1fb;
-    --salt-gray: #dddddd;
+    --salt-gray: #c3d3e8;
     --salt-white: #ffffff;
     --salt-text: #262626;
     /* Worked out from the seven colors above */
@@ -46,20 +46,20 @@
     --salt-secondary-paler: #fcf6f7;
     --salt-secondary-rgb: 179, 40, 57;
     --salt-surface-soft: #f5f8fd;
-    --salt-gray-light: #eeeeee;
-    --salt-gray-mid: #a6a6a6;
-    --salt-gray-strong: #6d6d6d;
-    --salt-text-muted: #676767;
+    --salt-gray-light: #e1e9f4;
+    --salt-gray-mid: #949fae;
+    --salt-gray-strong: #666d76;
+    --salt-text-muted: #636363;
     --salt-text-rgb: 38, 38, 38;
 }
 
 .salt-program-plumbing {
-    /* Plumbing: the seven program colors */
+    /* Plumbing Apprenticeship: the seven program colors */
     --salt-primary: #144992;
     --salt-secondary: #b32839;
     --salt-light: #c3d3e8;
     --salt-pale: #eaf1fb;
-    --salt-gray: #dddddd;
+    --salt-gray: #c3d3e8;
     --salt-white: #ffffff;
     --salt-text: #262626;
     /* Worked out from the seven colors above */
@@ -75,20 +75,20 @@
     --salt-secondary-paler: #fcf6f7;
     --salt-secondary-rgb: 179, 40, 57;
     --salt-surface-soft: #f5f8fd;
-    --salt-gray-light: #eeeeee;
-    --salt-gray-mid: #a6a6a6;
-    --salt-gray-strong: #6d6d6d;
-    --salt-text-muted: #676767;
+    --salt-gray-light: #e1e9f4;
+    --salt-gray-mid: #949fae;
+    --salt-gray-strong: #666d76;
+    --salt-text-muted: #636363;
     --salt-text-rgb: 38, 38, 38;
 }
 
 .salt-program-hvac {
-    /* HVACR: the seven program colors */
+    /* HVACR Technician: the seven program colors */
     --salt-primary: #144931;
     --salt-secondary: #3a3e41;
     --salt-light: #c3d8ca;
     --salt-pale: #eaf3ed;
-    --salt-gray: #e8e8e8;
+    --salt-gray: #c3d8ca;
     --salt-white: #ffffff;
     --salt-text: #262626;
     /* Worked out from the seven colors above */
@@ -104,15 +104,15 @@
     --salt-secondary-paler: #f7f7f7;
     --salt-secondary-rgb: 58, 62, 65;
     --salt-surface-soft: #f5f9f6;
-    --salt-gray-light: #f4f4f4;
-    --salt-gray-mid: #aeaeae;
-    --salt-gray-strong: #6e6e6e;
-    --salt-text-muted: #696969;
+    --salt-gray-light: #e1ece5;
+    --salt-gray-mid: #94a399;
+    --salt-gray-strong: #666f69;
+    --salt-text-muted: #656565;
     --salt-text-rgb: 38, 38, 38;
 }
 
 .salt-program-electrical {
-    /* Electrical: the seven program colors */
+    /* Electrical Apprenticeship: the seven program colors */
     --salt-primary: #484959;
     --salt-secondary: #0062b8;
     --salt-light: #bcc2ce;
@@ -140,52 +140,903 @@
     --salt-text-rgb: 38, 38, 38;
 }
 
-/* electrical: tabs = folder */
-:is(.salt-page.salt-program-electrical, .salt-program-electrical .salt-page) .salt-tab-buttons {
-    gap: 4px !important;
-    border-bottom: 1px solid var(--salt-light) !important;
+.salt-program-academic-development {
+    /* Academic Development: the seven program colors */
+    --salt-primary: #163969;
+    --salt-secondary: #163969;
+    --salt-light: #b9c9de;
+    --salt-pale: #e3eaf3;
+    --salt-gray: #b9c9de;
+    --salt-white: #ffffff;
+    --salt-text: #262626;
+    /* Worked out from the seven colors above */
+    --salt-primary-dark: #0f284a;
+    --salt-primary-darker: #0a1a2f;
+    --salt-primary-bright: #5e789c;
+    --salt-primary-rgb: 22, 57, 105;
+    --salt-secondary-dark: #122e54;
+    --salt-secondary-darker: #0c1f3a;
+    --salt-secondary-light: #96a6bc;
+    --salt-secondary-tint: #d0d7e1;
+    --salt-secondary-pale: #eceff3;
+    --salt-secondary-paler: #f6f7f9;
+    --salt-secondary-rgb: 22, 57, 105;
+    --salt-surface-soft: #f1f5f9;
+    --salt-gray-light: #dce4ef;
+    --salt-gray-mid: #8d98a7;
+    --salt-gray-strong: #626971;
+    --salt-text-muted: #616161;
+    --salt-text-rgb: 38, 38, 38;
 }
-:is(.salt-page.salt-program-electrical, .salt-program-electrical .salt-page) .salt-tab-button {
-    margin-bottom: -1px !important;
-    border: 1px solid var(--salt-light) !important;
-    border-radius: 8px 8px 0 0 !important;
-    background: var(--salt-pale) !important;
-    color: var(--salt-text) !important;
-    box-shadow: inset 0 3px 0 transparent !important;
+
+.salt-program-automotive {
+    /* Automotive Technology: the seven program colors */
+    --salt-primary: #5d232f;
+    --salt-secondary: #5d232f;
+    --salt-light: #d8bdc4;
+    --salt-pale: #f3e8eb;
+    --salt-gray: #d8bdc4;
+    --salt-white: #ffffff;
+    --salt-text: #262626;
+    /* Worked out from the seven colors above */
+    --salt-primary-dark: #411921;
+    --salt-primary-darker: #2a1015;
+    --salt-primary-bright: #966a74;
+    --salt-primary-rgb: 93, 35, 47;
+    --salt-secondary-dark: #4a1c26;
+    --salt-secondary-darker: #33131a;
+    --salt-secondary-light: #b69ca1;
+    --salt-secondary-tint: #dfd3d5;
+    --salt-secondary-pale: #f2edee;
+    --salt-secondary-paler: #f9f6f7;
+    --salt-secondary-rgb: 93, 35, 47;
+    --salt-surface-soft: #f9f4f5;
+    --salt-gray-light: #ecdee2;
+    --salt-gray-mid: #a39095;
+    --salt-gray-strong: #73676a;
+    --salt-text-muted: #5e5e5e;
+    --salt-text-rgb: 38, 38, 38;
 }
-:is(.salt-page.salt-program-electrical, .salt-program-electrical .salt-page) .salt-tab-button:hover {
-    background: var(--salt-white) !important;
-    color: var(--salt-primary) !important;
+
+.salt-program-automation {
+    /* Automation: the seven program colors */
+    --salt-primary: #980000;
+    --salt-secondary: #980000;
+    --salt-light: #e2bfc0;
+    --salt-pale: #f8eaea;
+    --salt-gray: #e2bfc0;
+    --salt-white: #ffffff;
+    --salt-text: #262626;
+    /* Worked out from the seven colors above */
+    --salt-primary-dark: #6a0000;
+    --salt-primary-darker: #440000;
+    --salt-primary-bright: #ba5858;
+    --salt-primary-rgb: 152, 0, 0;
+    --salt-secondary-dark: #7a0000;
+    --salt-secondary-darker: #540000;
+    --salt-secondary-light: #d18c8c;
+    --salt-secondary-tint: #eacccc;
+    --salt-secondary-pale: #f7ebeb;
+    --salt-secondary-paler: #fbf5f5;
+    --salt-secondary-rgb: 152, 0, 0;
+    --salt-surface-soft: #fcf5f5;
+    --salt-gray-light: #f1dfe0;
+    --salt-gray-mid: #aa9192;
+    --salt-gray-strong: #776868;
+    --salt-text-muted: #616161;
+    --salt-text-rgb: 38, 38, 38;
 }
-:is(.salt-page.salt-program-electrical, .salt-program-electrical .salt-page) .salt-tab-button.active,
-:is(.salt-page.salt-program-electrical, .salt-program-electrical .salt-page) .salt-tab-button[aria-selected="true"] {
-    border-color: var(--salt-light) !important;
-    border-bottom-color: var(--salt-white) !important;
-    background: var(--salt-white) !important;
-    color: var(--salt-primary) !important;
-    font-weight: 800 !important;
-    box-shadow: inset 0 4px 0 var(--salt-primary) !important;
+
+.salt-program-business {
+    /* Business: the seven program colors */
+    --salt-primary: #0c574a;
+    --salt-secondary: #0c574a;
+    --salt-light: #bed8d1;
+    --salt-pale: #e8f3f0;
+    --salt-gray: #bed8d1;
+    --salt-white: #ffffff;
+    --salt-text: #262626;
+    /* Worked out from the seven colors above */
+    --salt-primary-dark: #083d34;
+    --salt-primary-darker: #052721;
+    --salt-primary-bright: #458075;
+    --salt-primary-rgb: 12, 87, 74;
+    --salt-secondary-dark: #0a463b;
+    --salt-secondary-darker: #073029;
+    --salt-secondary-light: #92b3ae;
+    --salt-secondary-tint: #cedddb;
+    --salt-secondary-pale: #ecf2f1;
+    --salt-secondary-paler: #f5f8f8;
+    --salt-secondary-rgb: 12, 87, 74;
+    --salt-surface-soft: #f4f9f8;
+    --salt-gray-light: #dfece8;
+    --salt-gray-mid: #90a39e;
+    --salt-gray-strong: #646f6c;
+    --salt-text-muted: #656565;
+    --salt-text-rgb: 38, 38, 38;
 }
-:is(.salt-page.salt-program-electrical, .salt-program-electrical .salt-page) .salt-tab-content {
-    border-color: var(--salt-light) !important;
+
+.salt-program-cdl {
+    /* CDL: the seven program colors */
+    --salt-primary: #203b59;
+    --salt-secondary: #203b59;
+    --salt-light: #c0cfde;
+    --salt-pale: #e8eef4;
+    --salt-gray: #c0cfde;
+    --salt-white: #ffffff;
+    --salt-text: #262626;
+    /* Worked out from the seven colors above */
+    --salt-primary-dark: #16293e;
+    --salt-primary-darker: #0e1b28;
+    --salt-primary-bright: #627890;
+    --salt-primary-rgb: 32, 59, 89;
+    --salt-secondary-dark: #1a2f47;
+    --salt-secondary-darker: #122031;
+    --salt-secondary-light: #9ba7b4;
+    --salt-secondary-tint: #d2d8de;
+    --salt-secondary-pale: #edeff2;
+    --salt-secondary-paler: #f6f7f8;
+    --salt-secondary-rgb: 32, 59, 89;
+    --salt-surface-soft: #f4f7fa;
+    --salt-gray-light: #e0e7ef;
+    --salt-gray-mid: #929ca7;
+    --salt-gray-strong: #656b71;
+    --salt-text-muted: #636363;
+    --salt-text-rgb: 38, 38, 38;
 }
-:is(.salt-page.salt-program-electrical, .salt-program-electrical .salt-page) .salt-vtabs .salt-vtab:not([aria-selected="true"]) {
-    border-color: var(--salt-light) !important;
-    background: var(--salt-pale) !important;
-    color: var(--salt-text) !important;
-    box-shadow: none !important;
+
+.salt-program-composites {
+    /* Composites: the seven program colors */
+    --salt-primary: #45605f;
+    --salt-secondary: #45605f;
+    --salt-light: #c4d3d1;
+    --salt-pale: #eaf1f0;
+    --salt-gray: #c4d3d1;
+    --salt-white: #ffffff;
+    --salt-text: #262626;
+    /* Worked out from the seven colors above */
+    --salt-primary-dark: #304343;
+    --salt-primary-darker: #1f2b2b;
+    --salt-primary-bright: #627a79;
+    --salt-primary-rgb: 69, 96, 95;
+    --salt-secondary-dark: #374d4c;
+    --salt-secondary-darker: #263534;
+    --salt-secondary-light: #abb7b7;
+    --salt-secondary-tint: #dadfdf;
+    --salt-secondary-pale: #f0f2f2;
+    --salt-secondary-paler: #f8f9f9;
+    --salt-secondary-rgb: 69, 96, 95;
+    --salt-surface-soft: #f5f8f8;
+    --salt-gray-light: #e2e9e8;
+    --salt-gray-mid: #959f9e;
+    --salt-gray-strong: #676d6c;
+    --salt-text-muted: #636363;
+    --salt-text-rgb: 38, 38, 38;
 }
-:is(.salt-page.salt-program-electrical, .salt-program-electrical .salt-page) .salt-vtabs .salt-vtab:not([aria-selected="true"]):hover {
-    background: var(--salt-white) !important;
-    color: var(--salt-primary) !important;
+
+.salt-program-robotics {
+    /* Control System and Robotics: the seven program colors */
+    --salt-primary: #980000;
+    --salt-secondary: #980000;
+    --salt-light: #e2bfc0;
+    --salt-pale: #f8eaea;
+    --salt-gray: #e2bfc0;
+    --salt-white: #ffffff;
+    --salt-text: #262626;
+    /* Worked out from the seven colors above */
+    --salt-primary-dark: #6a0000;
+    --salt-primary-darker: #440000;
+    --salt-primary-bright: #ba5858;
+    --salt-primary-rgb: 152, 0, 0;
+    --salt-secondary-dark: #7a0000;
+    --salt-secondary-darker: #540000;
+    --salt-secondary-light: #d18c8c;
+    --salt-secondary-tint: #eacccc;
+    --salt-secondary-pale: #f7ebeb;
+    --salt-secondary-paler: #fbf5f5;
+    --salt-secondary-rgb: 152, 0, 0;
+    --salt-surface-soft: #fcf5f5;
+    --salt-gray-light: #f1dfe0;
+    --salt-gray-mid: #aa9192;
+    --salt-gray-strong: #776868;
+    --salt-text-muted: #616161;
+    --salt-text-rgb: 38, 38, 38;
 }
-/* electrical: cards = outlined */
-:is(.salt-page.salt-program-electrical, .salt-program-electrical .salt-page) :is(.salt-objective, .salt-fact, .salt-comparison-card, .salt-image-card, .salt-scenario) {
-    border: 1px solid var(--salt-primary) !important;
-    background: var(--salt-white) !important;
+
+.salt-program-cosmetology {
+    /* Cosmetology: the seven program colors */
+    --salt-primary: #574c78;
+    --salt-secondary: #574c78;
+    --salt-light: #d0c8de;
+    --salt-pale: #f0edf5;
+    --salt-gray: #d0c8de;
+    --salt-white: #ffffff;
+    --salt-text: #262626;
+    /* Worked out from the seven colors above */
+    --salt-primary-dark: #3d3554;
+    --salt-primary-darker: #272236;
+    --salt-primary-bright: #7b7197;
+    --salt-primary-rgb: 87, 76, 120;
+    --salt-secondary-dark: #463d60;
+    --salt-secondary-darker: #302a42;
+    --salt-secondary-light: #b3aec2;
+    --salt-secondary-tint: #dddbe4;
+    --salt-secondary-pale: #f2f1f4;
+    --salt-secondary-paler: #f8f8fa;
+    --salt-secondary-rgb: 87, 76, 120;
+    --salt-surface-soft: #f8f6fa;
+    --salt-gray-light: #e8e4ef;
+    --salt-gray-mid: #9d97a7;
+    --salt-gray-strong: #6d6a73;
+    --salt-text-muted: #616161;
+    --salt-text-rgb: 38, 38, 38;
 }
-:is(.salt-page.salt-program-electrical, .salt-program-electrical .salt-page) .salt-checklist {
-    border-color: var(--salt-primary) !important;
+
+.salt-program-culinary {
+    /* Culinary Arts: the seven program colors */
+    --salt-primary: #305c30;
+    --salt-secondary: #305c30;
+    --salt-light: #c5d8c5;
+    --salt-pale: #edf4ed;
+    --salt-gray: #c5d8c5;
+    --salt-white: #ffffff;
+    --salt-text: #262626;
+    /* Worked out from the seven colors above */
+    --salt-primary-dark: #224022;
+    --salt-primary-darker: #162916;
+    --salt-primary-bright: #5a7f5a;
+    --salt-primary-rgb: 48, 92, 48;
+    --salt-secondary-dark: #264a26;
+    --salt-secondary-darker: #1a331a;
+    --salt-secondary-light: #a2b6a2;
+    --salt-secondary-tint: #d6ded6;
+    --salt-secondary-pale: #eef2ee;
+    --salt-secondary-paler: #f7f8f7;
+    --salt-secondary-rgb: 48, 92, 48;
+    --salt-surface-soft: #f6faf6;
+    --salt-gray-light: #e2ece2;
+    --salt-gray-mid: #95a395;
+    --salt-gray-strong: #697169;
+    --salt-text-muted: #656565;
+    --salt-text-rgb: 38, 38, 38;
+}
+
+.salt-program-data-technology {
+    /* Data Technology: the seven program colors */
+    --salt-primary: #172554;
+    --salt-secondary: #172554;
+    --salt-light: #c3cbe2;
+    --salt-pale: #e9ecf6;
+    --salt-gray: #c3cbe2;
+    --salt-white: #ffffff;
+    --salt-text: #262626;
+    /* Worked out from the seven colors above */
+    --salt-primary-dark: #101a3b;
+    --salt-primary-darker: #0a1126;
+    --salt-primary-bright: #6a7598;
+    --salt-primary-rgb: 23, 37, 84;
+    --salt-secondary-dark: #121e43;
+    --salt-secondary-darker: #0d142e;
+    --salt-secondary-light: #979db2;
+    --salt-secondary-tint: #d1d3dd;
+    --salt-secondary-pale: #eceef1;
+    --salt-secondary-paler: #f6f6f8;
+    --salt-secondary-rgb: 23, 37, 84;
+    --salt-surface-soft: #f4f6fb;
+    --salt-gray-light: #e1e5f1;
+    --salt-gray-mid: #949aaa;
+    --salt-gray-strong: #686b75;
+    --salt-text-muted: #616161;
+    --salt-text-rgb: 38, 38, 38;
+}
+
+.salt-program-dental {
+    /* Dental Assisting: the seven program colors */
+    --salt-primary: #006d8f;
+    --salt-secondary: #006d8f;
+    --salt-light: #bcd8e2;
+    --salt-pale: #e8f3f7;
+    --salt-gray: #bcd8e2;
+    --salt-white: #ffffff;
+    --salt-text: #262626;
+    /* Worked out from the seven colors above */
+    --salt-primary-dark: #004c64;
+    --salt-primary-darker: #003140;
+    --salt-primary-bright: #22809e;
+    --salt-primary-rgb: 0, 109, 143;
+    --salt-secondary-dark: #005772;
+    --salt-secondary-darker: #003c4f;
+    --salt-secondary-light: #8cbdcd;
+    --salt-secondary-tint: #cce2e9;
+    --salt-secondary-pale: #ebf3f6;
+    --salt-secondary-paler: #f5f9fb;
+    --salt-secondary-rgb: 0, 109, 143;
+    --salt-surface-soft: #f4f9fb;
+    --salt-gray-light: #deecf1;
+    --salt-gray-mid: #8fa3aa;
+    --salt-gray-strong: #636f73;
+    --salt-text-muted: #656565;
+    --salt-text-rgb: 38, 38, 38;
+}
+
+.salt-program-diesel {
+    /* Diesel Technology: the seven program colors */
+    --salt-primary: #19413e;
+    --salt-secondary: #19413e;
+    --salt-light: #c2d5d2;
+    --salt-pale: #e9f1f0;
+    --salt-gray: #c2d5d2;
+    --salt-white: #ffffff;
+    --salt-text: #262626;
+    /* Worked out from the seven colors above */
+    --salt-primary-dark: #122e2b;
+    --salt-primary-darker: #0b1d1c;
+    --salt-primary-bright: #5d7c79;
+    --salt-primary-rgb: 25, 65, 62;
+    --salt-secondary-dark: #143432;
+    --salt-secondary-darker: #0e2422;
+    --salt-secondary-light: #98aaa8;
+    --salt-secondary-tint: #d1d9d8;
+    --salt-secondary-pale: #edf0f0;
+    --salt-secondary-paler: #f6f7f7;
+    --salt-secondary-rgb: 25, 65, 62;
+    --salt-surface-soft: #f4f8f8;
+    --salt-gray-light: #e1eae9;
+    --salt-gray-mid: #93a19e;
+    --salt-gray-strong: #666e6d;
+    --salt-text-muted: #636363;
+    --salt-text-rgb: 38, 38, 38;
+}
+
+.salt-program-drafting {
+    /* Drafting and Design: the seven program colors */
+    --salt-primary: #0072b2;
+    --salt-secondary: #0072b2;
+    --salt-light: #bcd8e9;
+    --salt-pale: #e8f3fa;
+    --salt-gray: #bcd8e9;
+    --salt-white: #ffffff;
+    --salt-text: #262626;
+    /* Worked out from the seven colors above */
+    --salt-primary-dark: #00507d;
+    --salt-primary-darker: #003350;
+    --salt-primary-bright: #157db8;
+    --salt-primary-rgb: 0, 114, 178;
+    --salt-secondary-dark: #005b8e;
+    --salt-secondary-darker: #003f62;
+    --salt-secondary-light: #8cc0dc;
+    --salt-secondary-tint: #cce3f0;
+    --salt-secondary-pale: #ebf4f9;
+    --salt-secondary-paler: #f5f9fc;
+    --salt-secondary-rgb: 0, 114, 178;
+    --salt-surface-soft: #f4f9fd;
+    --salt-gray-light: #deecf4;
+    --salt-gray-mid: #8fa3af;
+    --salt-gray-strong: #636f76;
+    --salt-text-muted: #656565;
+    --salt-text-rgb: 38, 38, 38;
+}
+
+.salt-program-emt {
+    /* EMT: the seven program colors */
+    --salt-primary: #8b0000;
+    --salt-secondary: #8b0000;
+    --salt-light: #dfc0c0;
+    --salt-pale: #f8eaea;
+    --salt-gray: #dfc0c0;
+    --salt-white: #ffffff;
+    --salt-text: #262626;
+    /* Worked out from the seven colors above */
+    --salt-primary-dark: #610000;
+    --salt-primary-darker: #3f0000;
+    --salt-primary-bright: #b35c5c;
+    --salt-primary-rgb: 139, 0, 0;
+    --salt-secondary-dark: #6f0000;
+    --salt-secondary-darker: #4c0000;
+    --salt-secondary-light: #cb8c8c;
+    --salt-secondary-tint: #e8cccc;
+    --salt-secondary-pale: #f6ebeb;
+    --salt-secondary-paler: #faf5f5;
+    --salt-secondary-rgb: 139, 0, 0;
+    --salt-surface-soft: #fcf5f5;
+    --salt-gray-light: #efe0e0;
+    --salt-gray-mid: #a89292;
+    --salt-gray-strong: #766868;
+    --salt-text-muted: #616161;
+    --salt-text-rgb: 38, 38, 38;
+}
+
+.salt-program-firefighter {
+    /* Firefighter: the seven program colors */
+    --salt-primary: #8b0000;
+    --salt-secondary: #8b0000;
+    --salt-light: #dfc0c0;
+    --salt-pale: #f8eaea;
+    --salt-gray: #dfc0c0;
+    --salt-white: #ffffff;
+    --salt-text: #262626;
+    /* Worked out from the seven colors above */
+    --salt-primary-dark: #610000;
+    --salt-primary-darker: #3f0000;
+    --salt-primary-bright: #b35c5c;
+    --salt-primary-rgb: 139, 0, 0;
+    --salt-secondary-dark: #6f0000;
+    --salt-secondary-darker: #4c0000;
+    --salt-secondary-light: #cb8c8c;
+    --salt-secondary-tint: #e8cccc;
+    --salt-secondary-pale: #f6ebeb;
+    --salt-secondary-paler: #faf5f5;
+    --salt-secondary-rgb: 139, 0, 0;
+    --salt-surface-soft: #fcf5f5;
+    --salt-gray-light: #efe0e0;
+    --salt-gray-mid: #a89292;
+    --salt-gray-strong: #766868;
+    --salt-text-muted: #616161;
+    --salt-text-rgb: 38, 38, 38;
+}
+
+.salt-program-home-health {
+    /* Home Health Aide: the seven program colors */
+    --salt-primary: #566ba8; /* asked for #5b72b3; adjusted for contrast */
+    --salt-secondary: #566ba8; /* asked for #5b72b3; adjusted for contrast */
+    --salt-light: #c8d1e7;
+    --salt-pale: #edf0f8;
+    --salt-gray: #c8d1e7;
+    --salt-white: #ffffff;
+    --salt-text: #262626;
+    /* Worked out from the seven colors above */
+    --salt-primary-dark: #3c4b76;
+    --salt-primary-darker: #27304c;
+    --salt-primary-bright: #6175ae;
+    --salt-primary-rgb: 86, 107, 168;
+    --salt-secondary-dark: #455686;
+    --salt-secondary-darker: #2f3b5c;
+    --salt-secondary-light: #b3bcd8;
+    --salt-secondary-tint: #dde1ee;
+    --salt-secondary-pale: #f1f3f8;
+    --salt-secondary-paler: #f8f9fc;
+    --salt-secondary-rgb: 86, 107, 168;
+    --salt-surface-soft: #f6f8fc;
+    --salt-gray-light: #e4e8f3;
+    --salt-gray-mid: #979ead;
+    --salt-gray-strong: #686c75;
+    --salt-text-muted: #636363;
+    --salt-text-rgb: 38, 38, 38;
+}
+
+.salt-program-information-technology {
+    /* Information Technology: the seven program colors */
+    --salt-primary: #052e52;
+    --salt-secondary: #052e52;
+    --salt-light: #bed1e0;
+    --salt-pale: #e8f0f7;
+    --salt-gray: #bed1e0;
+    --salt-white: #ffffff;
+    --salt-text: #262626;
+    /* Worked out from the seven colors above */
+    --salt-primary-dark: #042039;
+    --salt-primary-darker: #021525;
+    --salt-primary-bright: #5a7993;
+    --salt-primary-rgb: 5, 46, 82;
+    --salt-secondary-dark: #042542;
+    --salt-secondary-darker: #03192d;
+    --salt-secondary-light: #8fa1b1;
+    --salt-secondary-tint: #cdd5dc;
+    --salt-secondary-pale: #ebeef1;
+    --salt-secondary-paler: #f5f7f8;
+    --salt-secondary-rgb: 5, 46, 82;
+    --salt-surface-soft: #f4f8fb;
+    --salt-gray-light: #dfe8f0;
+    --salt-gray-mid: #909ea8;
+    --salt-gray-strong: #666e74;
+    --salt-text-muted: #636363;
+    --salt-text-rgb: 38, 38, 38;
+}
+
+.salt-program-lash-brow {
+    /* Lash and Brow: the seven program colors */
+    --salt-primary: #476f95;
+    --salt-secondary: #476f95;
+    --salt-light: #c4d1dc;
+    --salt-pale: #ebf1f7;
+    --salt-gray: #c4d1dc;
+    --salt-white: #ffffff;
+    --salt-text: #262626;
+    /* Worked out from the seven colors above */
+    --salt-primary-dark: #324e68;
+    --salt-primary-darker: #203243;
+    --salt-primary-bright: #557a9d;
+    --salt-primary-rgb: 71, 111, 149;
+    --salt-secondary-dark: #395977;
+    --salt-secondary-darker: #273d52;
+    --salt-secondary-light: #acbecf;
+    --salt-secondary-tint: #dae2ea;
+    --salt-secondary-pale: #f0f3f7;
+    --salt-secondary-paler: #f8f9fb;
+    --salt-secondary-rgb: 71, 111, 149;
+    --salt-surface-soft: #f5f8fb;
+    --salt-gray-light: #e2e8ee;
+    --salt-gray-mid: #959ea5;
+    --salt-gray-strong: #686e72;
+    --salt-text-muted: #636363;
+    --salt-text-rgb: 38, 38, 38;
+}
+
+.salt-program-machining {
+    /* Machining Technology: the seven program colors */
+    --salt-primary: #bc4a00; /* asked for #c44d00; adjusted for contrast */
+    --salt-secondary: #bc4a00; /* asked for #c44d00; adjusted for contrast */
+    --salt-light: #e8c8b3;
+    --salt-pale: #fff0e6;
+    --salt-gray: #e8c8b3;
+    --salt-white: #ffffff;
+    --salt-text: #262626;
+    /* Worked out from the seven colors above */
+    --salt-primary-dark: #843400;
+    --salt-primary-darker: #552100;
+    --salt-primary-bright: #c05712;
+    --salt-primary-rgb: 188, 74, 0;
+    --salt-secondary-dark: #963b00;
+    --salt-secondary-darker: #672900;
+    --salt-secondary-light: #e1ae8c;
+    --salt-secondary-tint: #f2dbcc;
+    --salt-secondary-pale: #faf1eb;
+    --salt-secondary-paler: #fcf8f5;
+    --salt-secondary-rgb: 188, 74, 0;
+    --salt-surface-soft: #fff8f3;
+    --salt-gray-light: #f4e4d9;
+    --salt-gray-mid: #ae9789;
+    --salt-gray-strong: #796c63;
+    --salt-text-muted: #636363;
+    --salt-text-rgb: 38, 38, 38;
+}
+
+.salt-program-esthetician {
+    /* Master Esthetician: the seven program colors */
+    --salt-primary: #5e726d; /* asked for #617670; adjusted for contrast */
+    --salt-secondary: #5e726d; /* asked for #617670; adjusted for contrast */
+    --salt-light: #c9d6d1;
+    --salt-pale: #edf2f0;
+    --salt-gray: #c9d6d1;
+    --salt-white: #ffffff;
+    --salt-text: #262626;
+    /* Worked out from the seven colors above */
+    --salt-primary-dark: #42504c;
+    --salt-primary-darker: #2a3331;
+    --salt-primary-bright: #677a75;
+    --salt-primary-rgb: 94, 114, 109;
+    --salt-secondary-dark: #4b5b57;
+    --salt-secondary-darker: #343f3c;
+    --salt-secondary-light: #b7c0bd;
+    --salt-secondary-tint: #dfe3e2;
+    --salt-secondary-pale: #f2f4f3;
+    --salt-secondary-paler: #f9f9f9;
+    --salt-secondary-rgb: 94, 114, 109;
+    --salt-surface-soft: #f6f9f8;
+    --salt-gray-light: #e4ebe8;
+    --salt-gray-mid: #98a19e;
+    --salt-gray-strong: #696e6c;
+    --salt-text-muted: #656565;
+    --salt-text-rgb: 38, 38, 38;
+}
+
+.salt-program-medical-assistant {
+    /* Medical Assistant: the seven program colors */
+    --salt-primary: #9f000f;
+    --salt-secondary: #9f000f;
+    --salt-light: #e2c0c5;
+    --salt-pale: #f8eaec;
+    --salt-gray: #e2c0c5;
+    --salt-white: #ffffff;
+    --salt-text: #262626;
+    /* Worked out from the seven colors above */
+    --salt-primary-dark: #6f000b;
+    --salt-primary-darker: #480007;
+    --salt-primary-bright: #bc545f;
+    --salt-primary-rgb: 159, 0, 15;
+    --salt-secondary-dark: #7f000c;
+    --salt-secondary-darker: #570008;
+    --salt-secondary-light: #d48c93;
+    --salt-secondary-tint: #eccccf;
+    --salt-secondary-pale: #f7ebec;
+    --salt-secondary-paler: #fbf5f5;
+    --salt-secondary-rgb: 159, 0, 15;
+    --salt-surface-soft: #fcf5f6;
+    --salt-gray-light: #f1e0e2;
+    --salt-gray-mid: #aa9295;
+    --salt-gray-strong: #77686a;
+    --salt-text-muted: #616161;
+    --salt-text-rgb: 38, 38, 38;
+}
+
+.salt-program-nail {
+    /* Nail Technician: the seven program colors */
+    --salt-primary: #134f59;
+    --salt-secondary: #134f59;
+    --salt-light: #c2d6d9;
+    --salt-pale: #e9f2f3;
+    --salt-gray: #c2d6d9;
+    --salt-white: #ffffff;
+    --salt-text: #262626;
+    /* Worked out from the seven colors above */
+    --salt-primary-dark: #0d373e;
+    --salt-primary-darker: #092428;
+    --salt-primary-bright: #4f7d85;
+    --salt-primary-rgb: 19, 79, 89;
+    --salt-secondary-dark: #0f3f47;
+    --salt-secondary-darker: #0a2b31;
+    --salt-secondary-light: #95b0b4;
+    --salt-secondary-tint: #d0dcde;
+    --salt-secondary-pale: #ecf1f2;
+    --salt-secondary-paler: #f6f8f8;
+    --salt-secondary-rgb: 19, 79, 89;
+    --salt-surface-soft: #f4f9f9;
+    --salt-gray-light: #e1ebec;
+    --salt-gray-mid: #93a1a3;
+    --salt-gray-strong: #666e6f;
+    --salt-text-muted: #656565;
+    --salt-text-rgb: 38, 38, 38;
+}
+
+.salt-program-cybersecurity {
+    /* Networking and Cybersecurity: the seven program colors */
+    --salt-primary: #052e52;
+    --salt-secondary: #052e52;
+    --salt-light: #bed1e0;
+    --salt-pale: #e8f0f7;
+    --salt-gray: #bed1e0;
+    --salt-white: #ffffff;
+    --salt-text: #262626;
+    /* Worked out from the seven colors above */
+    --salt-primary-dark: #042039;
+    --salt-primary-darker: #021525;
+    --salt-primary-bright: #5a7993;
+    --salt-primary-rgb: 5, 46, 82;
+    --salt-secondary-dark: #042542;
+    --salt-secondary-darker: #03192d;
+    --salt-secondary-light: #8fa1b1;
+    --salt-secondary-tint: #cdd5dc;
+    --salt-secondary-pale: #ebeef1;
+    --salt-secondary-paler: #f5f7f8;
+    --salt-secondary-rgb: 5, 46, 82;
+    --salt-surface-soft: #f4f8fb;
+    --salt-gray-light: #dfe8f0;
+    --salt-gray-mid: #909ea8;
+    --salt-gray-strong: #666e74;
+    --salt-text-muted: #636363;
+    --salt-text-rgb: 38, 38, 38;
+}
+
+.salt-program-nursing-assistant {
+    /* Nursing Assistant: the seven program colors */
+    --salt-primary: #566ba8; /* asked for #5b72b3; adjusted for contrast */
+    --salt-secondary: #566ba8; /* asked for #5b72b3; adjusted for contrast */
+    --salt-light: #c8d1e7;
+    --salt-pale: #edf0f8;
+    --salt-gray: #c8d1e7;
+    --salt-white: #ffffff;
+    --salt-text: #262626;
+    /* Worked out from the seven colors above */
+    --salt-primary-dark: #3c4b76;
+    --salt-primary-darker: #27304c;
+    --salt-primary-bright: #6175ae;
+    --salt-primary-rgb: 86, 107, 168;
+    --salt-secondary-dark: #455686;
+    --salt-secondary-darker: #2f3b5c;
+    --salt-secondary-light: #b3bcd8;
+    --salt-secondary-tint: #dde1ee;
+    --salt-secondary-pale: #f1f3f8;
+    --salt-secondary-paler: #f8f9fc;
+    --salt-secondary-rgb: 86, 107, 168;
+    --salt-surface-soft: #f6f8fc;
+    --salt-gray-light: #e4e8f3;
+    --salt-gray-mid: #979ead;
+    --salt-gray-strong: #686c75;
+    --salt-text-muted: #636363;
+    --salt-text-rgb: 38, 38, 38;
+}
+
+.salt-program-pharmacy {
+    /* Pharmacy Technician: the seven program colors */
+    --salt-primary: #235554;
+    --salt-secondary: #235554;
+    --salt-light: #c3d4d3;
+    --salt-pale: #eaf3f2;
+    --salt-gray: #c3d4d3;
+    --salt-white: #ffffff;
+    --salt-text: #262626;
+    /* Worked out from the seven colors above */
+    --salt-primary-dark: #193c3b;
+    --salt-primary-darker: #102626;
+    --salt-primary-bright: #557c7b;
+    --salt-primary-rgb: 35, 85, 84;
+    --salt-secondary-dark: #1c4443;
+    --salt-secondary-darker: #132f2e;
+    --salt-secondary-light: #9cb3b2;
+    --salt-secondary-tint: #d3dddd;
+    --salt-secondary-pale: #edf1f1;
+    --salt-secondary-paler: #f6f8f8;
+    --salt-secondary-rgb: 35, 85, 84;
+    --salt-surface-soft: #f5f9f9;
+    --salt-gray-light: #e1eae9;
+    --salt-gray-mid: #94a09f;
+    --salt-gray-strong: #686f6f;
+    --salt-text-muted: #636363;
+    --salt-text-rgb: 38, 38, 38;
+}
+
+.salt-program-phlebotomy {
+    /* Phlebotomy: the seven program colors */
+    --salt-primary: #7d0614;
+    --salt-secondary: #7d0614;
+    --salt-light: #dfc2c6;
+    --salt-pale: #f7ebed;
+    --salt-gray: #dfc2c6;
+    --salt-white: #ffffff;
+    --salt-text: #262626;
+    /* Worked out from the seven colors above */
+    --salt-primary-dark: #58040e;
+    --salt-primary-darker: #380309;
+    --salt-primary-bright: #ac6069;
+    --salt-primary-rgb: 125, 6, 20;
+    --salt-secondary-dark: #640510;
+    --salt-secondary-darker: #45030b;
+    --salt-secondary-light: #c58f95;
+    --salt-secondary-tint: #e5cdd0;
+    --salt-secondary-pale: #f5ebec;
+    --salt-secondary-paler: #faf5f6;
+    --salt-secondary-rgb: 125, 6, 20;
+    --salt-surface-soft: #fbf5f6;
+    --salt-gray-light: #efe1e3;
+    --salt-gray-mid: #a89396;
+    --salt-gray-strong: #76696b;
+    --salt-text-muted: #616161;
+    --salt-text-rgb: 38, 38, 38;
+}
+
+.salt-program-practical-nursing {
+    /* Practical Nursing: the seven program colors */
+    --salt-primary: #104296;
+    --salt-secondary: #104296;
+    --salt-light: #c1d0e8;
+    --salt-pale: #eaf0fa;
+    --salt-gray: #c1d0e8;
+    --salt-white: #ffffff;
+    --salt-text: #262626;
+    /* Worked out from the seven colors above */
+    --salt-primary-dark: #0b2e69;
+    --salt-primary-darker: #071e44;
+    --salt-primary-bright: #5177b4;
+    --salt-primary-rgb: 16, 66, 150;
+    --salt-secondary-dark: #0d3578;
+    --salt-secondary-darker: #092453;
+    --salt-secondary-light: #93aad0;
+    --salt-secondary-tint: #cfd9ea;
+    --salt-secondary-pale: #ecf0f7;
+    --salt-secondary-paler: #f5f7fb;
+    --salt-secondary-rgb: 16, 66, 150;
+    --salt-surface-soft: #f5f8fd;
+    --salt-gray-light: #e0e8f4;
+    --salt-gray-mid: #939dae;
+    --salt-gray-strong: #676d77;
+    --salt-text-muted: #636363;
+    --salt-text-rgb: 38, 38, 38;
+}
+
+.salt-program-software {
+    /* Software Development: the seven program colors */
+    --salt-primary: #033666;
+    --salt-secondary: #b1510e; /* asked for #e66912; adjusted for contrast */
+    --salt-light: #bed0e1;
+    --salt-pale: #e8f0f8;
+    --salt-gray: #bed0e1;
+    --salt-white: #ffffff;
+    --salt-text: #262626;
+    /* Worked out from the seven colors above */
+    --salt-primary-dark: #022647;
+    --salt-primary-darker: #01182e;
+    --salt-primary-bright: #557a9c;
+    --salt-primary-rgb: 3, 54, 102;
+    --salt-secondary-dark: #8e410b;
+    --salt-secondary-darker: #612d08;
+    --salt-secondary-light: #dcb193;
+    --salt-secondary-tint: #efdccf;
+    --salt-secondary-pale: #f9f1ec;
+    --salt-secondary-paler: #fcf8f5;
+    --salt-secondary-rgb: 177, 81, 14;
+    --salt-surface-soft: #f4f8fc;
+    --salt-gray-light: #dfe8f0;
+    --salt-gray-mid: #909da9;
+    --salt-gray-strong: #666d75;
+    --salt-text-muted: #636363;
+    --salt-text-rgb: 38, 38, 38;
+}
+
+.salt-program-surgical {
+    /* Surgical Technology: the seven program colors */
+    --salt-primary: #566c9f; /* asked for #5c74ab; adjusted for contrast */
+    --salt-secondary: #566c9f; /* asked for #5c74ab; adjusted for contrast */
+    --salt-light: #c8d1e5;
+    --salt-pale: #edf0f8;
+    --salt-gray: #c8d1e5;
+    --salt-white: #ffffff;
+    --salt-text: #262626;
+    /* Worked out from the seven colors above */
+    --salt-primary-dark: #3c4c6f;
+    --salt-primary-darker: #273148;
+    --salt-primary-bright: #6176a6;
+    --salt-primary-rgb: 86, 108, 159;
+    --salt-secondary-dark: #45567f;
+    --salt-secondary-darker: #2f3b57;
+    --salt-secondary-light: #b3bdd4;
+    --salt-secondary-tint: #dde2ec;
+    --salt-secondary-pale: #f1f3f7;
+    --salt-secondary-paler: #f8f9fb;
+    --salt-secondary-rgb: 86, 108, 159;
+    --salt-surface-soft: #f6f8fc;
+    --salt-gray-light: #e4e8f2;
+    --salt-gray-mid: #979eac;
+    --salt-gray-strong: #686c74;
+    --salt-text-muted: #636363;
+    --salt-text-rgb: 38, 38, 38;
+}
+
+.salt-program-web-design {
+    /* Web and Graphic Design: the seven program colors */
+    --salt-primary: #113740;
+    --salt-secondary: #113740;
+    --salt-light: #c1d3d6;
+    --salt-pale: #e9f1f2;
+    --salt-gray: #c1d3d6;
+    --salt-white: #ffffff;
+    --salt-text: #262626;
+    /* Worked out from the seven colors above */
+    --salt-primary-dark: #0c272d;
+    --salt-primary-darker: #08191d;
+    --salt-primary-bright: #5d7a81;
+    --salt-primary-rgb: 17, 55, 64;
+    --salt-secondary-dark: #0e2c33;
+    --salt-secondary-darker: #091e23;
+    --salt-secondary-light: #94a5a9;
+    --salt-secondary-tint: #cfd7d9;
+    --salt-secondary-pale: #eceff0;
+    --salt-secondary-paler: #f5f7f7;
+    --salt-secondary-rgb: 17, 55, 64;
+    --salt-surface-soft: #f4f8f9;
+    --salt-gray-light: #e0e9eb;
+    --salt-gray-mid: #939fa1;
+    --salt-gray-strong: #666d6e;
+    --salt-text-muted: #636363;
+    --salt-text-rgb: 38, 38, 38;
+}
+
+.salt-program-welding {
+    /* Welding Technology: the seven program colors */
+    --salt-primary: #005daa;
+    --salt-secondary: #005daa;
+    --salt-light: #bdd5e8;
+    --salt-pale: #e8f2fa;
+    --salt-gray: #bdd5e8;
+    --salt-white: #ffffff;
+    --salt-text: #262626;
+    /* Worked out from the seven colors above */
+    --salt-primary-dark: #004177;
+    --salt-primary-darker: #002a4c;
+    --salt-primary-bright: #2f7bba;
+    --salt-primary-rgb: 0, 93, 170;
+    --salt-secondary-dark: #004a88;
+    --salt-secondary-darker: #00335e;
+    --salt-secondary-light: #8cb6d9;
+    --salt-secondary-tint: #ccdfee;
+    --salt-secondary-pale: #ebf2f8;
+    --salt-secondary-paler: #f5f9fc;
+    --salt-secondary-rgb: 0, 93, 170;
+    --salt-surface-soft: #f4f9fd;
+    --salt-gray-light: #deeaf4;
+    --salt-gray-mid: #90a1ae;
+    --salt-gray-strong: #656f77;
+    --salt-text-muted: #636363;
+    --salt-text-rgb: 38, 38, 38;
 }
 
 /* PROGRAM COLORS:END */
@@ -9536,3 +10387,60 @@ dialog.salt-card-dialog::backdrop {
         transition: none !important;
     }
 }
+
+/* PROGRAM STYLES:START — generated by tools/build-program-colors.js. Do not edit by hand. */
+
+/* every page: tabs = folder */
+.salt-page .salt-tab-buttons {
+    gap: 4px !important;
+    border-bottom: 1px solid var(--salt-light) !important;
+}
+.salt-page .salt-tab-button {
+    margin-bottom: -1px !important;
+    border: 1px solid var(--salt-light) !important;
+    border-radius: 8px 8px 0 0 !important;
+    background: var(--salt-pale) !important;
+    color: var(--salt-text) !important;
+    box-shadow: inset 0 3px 0 transparent !important;
+}
+.salt-page .salt-tab-button:hover {
+    background: var(--salt-white) !important;
+    color: var(--salt-primary) !important;
+}
+.salt-page .salt-tab-button.active,
+.salt-page .salt-tab-button[aria-selected="true"] {
+    border-color: var(--salt-light) !important;
+    border-bottom-color: var(--salt-white) !important;
+    background: var(--salt-white) !important;
+    color: var(--salt-primary) !important;
+    font-weight: 800 !important;
+    box-shadow: inset 0 4px 0 var(--salt-primary) !important;
+}
+.salt-page .salt-tab-content {
+    border-color: var(--salt-light) !important;
+}
+.salt-page .salt-vtabs .salt-vtab:not([aria-selected="true"]) {
+    border-color: var(--salt-light) !important;
+    background: var(--salt-pale) !important;
+    color: var(--salt-text) !important;
+    box-shadow: none !important;
+}
+.salt-page .salt-vtabs .salt-vtab:not([aria-selected="true"]):hover {
+    background: var(--salt-white) !important;
+    color: var(--salt-primary) !important;
+}
+/* every page: accordions = soft */
+.salt-page .salt-reveal .salt-reveal-button:not(:hover):not(:focus-visible) {
+    background: var(--salt-pale) !important;
+}
+
+/* electrical: cards = outlined */
+:is(.salt-page.salt-program-electrical, .salt-program-electrical .salt-page) :is(.salt-objective, .salt-fact, .salt-comparison-card, .salt-image-card, .salt-scenario) {
+    border: 1px solid var(--salt-primary) !important;
+    background: var(--salt-white) !important;
+}
+:is(.salt-page.salt-program-electrical, .salt-program-electrical .salt-page) .salt-checklist {
+    border-color: var(--salt-primary) !important;
+}
+
+/* PROGRAM STYLES:END */

@@ -62,19 +62,18 @@ You do not need to change the version number. It is only a cache-buster: GitHub 
 
 ## Program colors
 
-Each program has one **primary** color and six supporting colors. Every color in `salt.css` comes from these, so changing a program's look means changing only seven hex codes.
+Each program's colors come from Heather Andicochea's **Program Color Palettes** sheet. Every color in `salt.css` comes from these, so changing a program's look means changing a few hex codes in `tools/program-colors.json`.
 
-| Color | What it is used for | Plumbing | HVACR | Electrical |
-| --- | --- | --- | --- | --- |
-| `primary` | Banner, headings, table headers, buttons, focus outlines | `#144992` | `#144931` | `#484959` |
-| `secondary` | Section labels, active tab and menu item, flip cards, accents | `#b32839` | `#3a3e41` (charcoal) | `#0062b8` (BYU Royal) |
-| `light` | Light accent borders and highlights | `#c3d3e8` | `#c3d8ca` | `#bcc2ce` |
-| `pale` | Tinted panels and backgrounds | `#eaf1fb` | `#eaf3ed` | `#e3e6ed` |
-| `gray` | Card borders and dividers | `#dddddd` | `#e8e8e8` | `#bcc2ce` |
-| `white` | Page and card background, text on dark colors | `#ffffff` | `#ffffff` | `#ffffff` |
-| `text` | Body text | `#262626` | `#262626` | `#262626` |
+| Palette sheet | In `program-colors.json` | Used for |
+| --- | --- | --- |
+| PRIMARY | `primary` | Banner, headings, table headers, buttons, icons, focus outlines |
+| (accent) | `secondary` | Section labels, active menu item, flip cards. Leave it out until the program asks for an accent; accents then use the primary color. |
+| SOFT | `pale` | Unselected tabs, accordion buttons, tinted panels |
+| MEDIUM | `light` and `gray` | Borders and dividers |
+| WHITE | `white` | Page, cards and the selected tab |
+| CHARCOAL | `text` | Body text |
 
-Hover shades, darker and paler versions, and muted text are worked out from those seven automatically.
+The sheet's LIGHT GRAY (`#e8e8e8`) isn't needed: SOFT and MEDIUM cover the tab and border roles. Hover shades, darker and paler versions, and muted text are worked out automatically.
 
 **Use a program's colors on a page** by adding its class to the page wrapper:
 
@@ -82,24 +81,58 @@ Hover shades, darker and paler versions, and muted text are worked out from thos
 <div class="salt-page salt-program-plumbing">
 ```
 
-Programs so far: `salt-program-plumbing`, `salt-program-hvac`, `salt-program-electrical`. A program can skip the secondary color; its accents then use the primary color. `examples/salt-component-showcase-hvac.html` and `examples/salt-component-showcase-electrical.html` are the showcase page in those programs' colors.
+A page with no program class uses the default colors (currently Plumbing). Answer feedback (correct green, incorrect red) stays the same in every program. Manufacturing Technology's palette is still to be decided.
 
-**Optional style choices.** A program can also pick a look for some components by adding `"style"` to its entry in `tools/program-colors.json`:
+| Program | Page class | Primary | Accent |
+| --- | --- | --- | --- |
+| Academic Development | `salt-program-academic-development` | `#163969` | — |
+| Automation | `salt-program-automation` | `#980000` | — |
+| Automotive Technology | `salt-program-automotive` | `#5d232f` | — |
+| Business | `salt-program-business` | `#0c574a` | — |
+| CDL | `salt-program-cdl` | `#203b59` | — |
+| Composites | `salt-program-composites` | `#45605f` | — |
+| Control System and Robotics | `salt-program-robotics` | `#980000` | — |
+| Cosmetology | `salt-program-cosmetology` | `#574c78` | — |
+| Culinary Arts | `salt-program-culinary` | `#305c30` | — |
+| Data Technology | `salt-program-data-technology` | `#172554` | — |
+| Dental Assisting | `salt-program-dental` | `#006d8f` | — |
+| Diesel Technology | `salt-program-diesel` | `#19413e` | — |
+| Drafting and Design | `salt-program-drafting` | `#0072b2` | — |
+| Electrical Apprenticeship | `salt-program-electrical` | `#484959` | `#0062b8` |
+| EMT | `salt-program-emt` | `#8b0000` | — |
+| Firefighter | `salt-program-firefighter` | `#8b0000` | — |
+| Home Health Aide | `salt-program-home-health` | `#5b72b3` | — |
+| HVACR Technician | `salt-program-hvac` | `#144931` | `#3a3e41` |
+| Information Technology | `salt-program-information-technology` | `#052e52` | — |
+| Lash and Brow | `salt-program-lash-brow` | `#476f95` | — |
+| Machining Technology | `salt-program-machining` | `#c44d00` | — |
+| Master Esthetician | `salt-program-esthetician` | `#617670` | — |
+| Medical Assistant | `salt-program-medical-assistant` | `#9f000f` | — |
+| Nail Technician | `salt-program-nail` | `#134f59` | — |
+| Networking and Cybersecurity | `salt-program-cybersecurity` | `#052e52` | — |
+| Nursing Assistant | `salt-program-nursing-assistant` | `#5b72b3` | — |
+| Pharmacy Technician | `salt-program-pharmacy` | `#235554` | — |
+| Phlebotomy | `salt-program-phlebotomy` | `#7d0614` | — |
+| Plumbing Apprenticeship | `salt-program-plumbing` | `#144992` | `#b32839` |
+| Practical Nursing | `salt-program-practical-nursing` | `#104296` | — |
+| Software Development | `salt-program-software` | `#033666` | `#e66912` |
+| Surgical Technology | `salt-program-surgical` | `#5c74ab` | — |
+| Web and Graphic Design | `salt-program-web-design` | `#113740` | — |
+| Welding Technology | `salt-program-welding` | `#005daa` | — |
 
-- `"tabs": "folder"`: unselected tabs are filled with the pale color, and the selected tab is white and joins its panel. The selected tab also gets a primary-color bar and bold text, because white and pale alone are too close to tell apart.
-- `"cards": "outlined"`: objective, fact, comparison, image and knowledge-check cards are white with a primary-color outline.
+**Style choices.** `"style"` at the top of `tools/program-colors.json` applies to every page; a program can add its own `"style"` too:
 
-Electrical uses both: `"style": { "tabs": "folder", "cards": "outlined" }`.
-
-A page with no program class uses the default colors (currently Plumbing). Answer feedback (correct green, incorrect red) stays the same in every program.
+- `"tabs": "folder"` (every page): unselected tabs are filled with the SOFT color, and the selected tab is white and joins its panel. The selected tab also gets a primary-color bar and bold text, because white and SOFT alone are too close to tell apart.
+- `"accordions": "soft"` (every page): accordion buttons use the SOFT color.
+- `"cards": "outlined"` (Electrical): objective, fact, comparison, image and knowledge-check cards are white with a primary-color outline.
 
 **Add or change a program:**
 
 1. Add or edit the program in `tools/program-colors.json`.
-2. Run `node tools/build-program-colors.js`. It rewrites the program colors block near the top of `salt.css` and prints a contrast report.
-3. Bump `?v=` in the Canvas theme files if you need the change right away.
+2. Run `node tools/build-program-colors.js`. It rewrites the program colors block near the top of `salt.css` and the style block at the end, and prints a contrast report.
+3. Paste the report's ADJUSTED lines (if any) into the pull request.
 
-Accessibility is checked automatically against WCAG 2.2 AA (4.5:1 for text). If a requested color would be hard to read (for example white text on yellow), the script darkens it just enough to pass, uses that version, and notes it in the report and in `salt.css`.
+Accessibility is checked automatically against WCAG 2.2 AA (4.5:1 for text). If a requested color would be hard to read, the script darkens it just enough to pass, uses that version, and notes it in the report and in `salt.css`.
 
 ## Authoring rules
 
