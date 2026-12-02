@@ -210,6 +210,15 @@
             "white": "#ffffff",
             "text": "#262626"
         },
+        "manufacturing": {
+            "name": "Manufacturing Technology",
+            "primary": "#4a4a4a",
+            "light": "#cccccc",
+            "pale": "#f2f2f2",
+            "gray": "#cccccc",
+            "white": "#ffffff",
+            "text": "#262626"
+        },
         "esthetician": {
             "name": "Master Esthetician",
             "primary": "#617670",

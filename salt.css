@@ -691,6 +691,35 @@
     --salt-text-rgb: 38, 38, 38;
 }
 
+.salt-program-manufacturing {
+    /* Manufacturing Technology: the seven program colors */
+    --salt-primary: #4a4a4a;
+    --salt-secondary: #4a4a4a;
+    --salt-light: #cccccc;
+    --salt-pale: #f2f2f2;
+    --salt-gray: #cccccc;
+    --salt-white: #ffffff;
+    --salt-text: #262626;
+    /* Worked out from the seven colors above */
+    --salt-primary-dark: #343434;
+    --salt-primary-darker: #212121;
+    --salt-primary-bright: #767676;
+    --salt-primary-rgb: 74, 74, 74;
+    --salt-secondary-dark: #3b3b3b;
+    --salt-secondary-darker: #292929;
+    --salt-secondary-light: #aeaeae;
+    --salt-secondary-tint: #dbdbdb;
+    --salt-secondary-pale: #f1f1f1;
+    --salt-secondary-paler: #f8f8f8;
+    --salt-secondary-rgb: 74, 74, 74;
+    --salt-surface-soft: #f9f9f9;
+    --salt-gray-light: #e6e6e6;
+    --salt-gray-mid: #9a9a9a;
+    --salt-gray-strong: #6d6d6d;
+    --salt-text-muted: #636363;
+    --salt-text-rgb: 38, 38, 38;
+}
+
 .salt-program-esthetician {
     /* Master Esthetician: the seven program colors */
     --salt-primary: #5e726d; /* asked for #617670; adjusted for contrast */
@@ -9274,6 +9303,12 @@ dialog.salt-card-dialog::backdrop {
     width: 100% !important;
     max-width: 100% !important;
     height: auto !important;
+}
+
+/* salt.js adds this for up to 2 seconds while it checks dtc-programs
+   for a course or Student Lounge banner (data-salt-banner). */
+.salt-home .salt-home-banner.salt-home-banner-loading img {
+    visibility: hidden;
 }
 
 /* ---------- quick links ---------- */

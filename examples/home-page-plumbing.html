@@ -4,7 +4,10 @@
     To reuse for another course, change only:
       1. salt-program-plumbing  → the program's class (salt-program-hvac, salt-program-electrical, ...)
       2. TEPL 1120 / Plumbing 1B → the course code and name (title bar AND data-salt-welcome)
-      3. The banner <img> src    → the banner file uploaded to that course
+      3. The banner: data-salt-banner="<program folder>/<course code>" (for example
+         "business/tebp-1500") and the <img> src → the program's shared banner.
+         If dtc-programs has programs/<program>/banners/home-page/<course code>.jpg
+         (or .png), that course banner shows instead.
       4. Course Description and Course Objectives text
 
     Links marked data-salt-course-path always point at the course the page is in,
@@ -12,7 +15,7 @@
 -->
 <div class="salt-home salt-program-plumbing">
     <h2 class="salt-home-title"><span class="salt-home-code">TEPL 1120</span> <span>Plumbing 1B</span></h2>
-    <div class="salt-home-banner"><img role="presentation" src="https://davistech.instructure.com/courses/631857/files/123495953/preview" alt="" /></div>
+    <div class="salt-home-banner" data-salt-banner="plumbing-apprenticeship/tepl-1120"><img role="presentation" src="https://davistech.instructure.com/courses/631857/files/123495953/preview" alt="" /></div>
     <nav class="salt-home-nav" aria-label="Course quick links">
         <ul>
             <li><a href="https://davistech.instructure.com/courses/632716/modules" data-salt-course-path="modules" data-icon="modules">Modules</a></li>

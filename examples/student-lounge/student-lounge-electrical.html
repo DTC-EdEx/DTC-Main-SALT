@@ -4,7 +4,10 @@
     To reuse for another program, change:
       1. salt-program-electrical → the program's class (salt-program-plumbing, salt-program-hvac, ...)
       2. TEEL 0000 / Electrical Apprenticeship → the code and program name (title bar AND data-salt-welcome)
-      3. The banner <img> src and alt
+      3. The banner: data-salt-banner="<program folder>/student-lounge", the <img> src
+         (the program's home page banner) and alt. If dtc-programs has
+         programs/<program>/banners/student-lounge/student-lounge.jpg (or .png),
+         that banner shows instead.
       4. The Essential Industry Skills link, Description, and Objectives
 
     {fullname} in data-salt-welcome becomes the student's full name ({name} gives the short name).
@@ -12,7 +15,7 @@
 -->
 <div class="salt-home salt-program-electrical">
     <h2 class="salt-home-title"><span class="salt-home-code">TEEL 0000</span> <span>Electrical Apprenticeship &ndash; Student Lounge</span></h2>
-    <div class="salt-home-banner"><img src="https://davistech.instructure.com/courses/632716/files/125069132/preview" alt="Electrical banner of a student wiring a panel" /></div>
+    <div class="salt-home-banner" data-salt-banner="electrical-apprenticeship/student-lounge"><img src="https://davistech.instructure.com/courses/632716/files/125069132/preview" alt="Electrical banner of a student wiring a panel" /></div>
     <nav class="salt-home-nav" aria-label="Student Lounge quick links">
         <ul>
             <li><a href="https://davistech.instructure.com/courses/632716/external_tools/107314" target="_blank" rel="noopener" data-icon="orientation">Program Orientation</a></li>

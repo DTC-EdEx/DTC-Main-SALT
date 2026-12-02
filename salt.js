@@ -5523,10 +5523,68 @@
         showModule(explorer, next, true);
     });
 
+    /* ---------- banner swap (.salt-home-banner[data-salt-banner]) ----------
+       data-salt-banner="<program folder>/<course code>" looks in
+       dtc-programs for programs/<program>/banners/home-page/<course>.jpg
+       (or .png). data-salt-banner="<program folder>/student-lounge" looks
+       for programs/<program>/banners/student-lounge/student-lounge.jpg
+       (or .png). If neither file exists, the <img> keeps the src written
+       in the page (the program's banner), so nothing ever breaks. */
+
+    var BANNER_BASE = "https://dtc-edex.github.io/dtc-programs/programs/";
+
+    function bannerCandidates(value) {
+        value = String(value || "").trim().toLowerCase().replace(/^\/+|\/+$/g, "");
+        var cut = value.lastIndexOf("/");
+        if (cut < 1) return [];
+        var program = value.slice(0, cut);
+        var name = value.slice(cut + 1).replace(/\s+/g, "-");
+        if (!/^[a-z0-9-]+(\/[a-z0-9-]+)?$/.test(program) || !/^[a-z0-9-]+$/.test(name)) return [];
+        var folder =
+            name === "student-lounge"
+                ? BANNER_BASE + program + "/banners/student-lounge/student-lounge"
+                : BANNER_BASE + program + "/banners/home-page/" + name;
+        return [folder + ".jpg", folder + ".png"];
+    }
+
+    function probeImage(url) {
+        return new Promise(function (resolve) {
+            var probe = new Image();
+            probe.onload = function () {
+                resolve(probe.naturalWidth > 0 ? url : null);
+            };
+            probe.onerror = function () {
+                resolve(null);
+            };
+            probe.src = url;
+        });
+    }
+
+    function swapBanner(banner) {
+        if (banner._saltBannerDone) return;
+        banner._saltBannerDone = true;
+        var img = banner.querySelector("img");
+        var candidates = bannerCandidates(banner.getAttribute("data-salt-banner"));
+        if (!img || !candidates.length) return;
+        /* hide the fallback briefly so it doesn't flash before the swap */
+        banner.classList.add("salt-home-banner-loading");
+        var reveal = function () {
+            banner.classList.remove("salt-home-banner-loading");
+        };
+        var timer = setTimeout(reveal, 2000);
+        Promise.all(candidates.map(probeImage)).then(function (found) {
+            var url = found[0] || found[1];
+            if (url && img.getAttribute("src") !== url) img.src = url;
+            clearTimeout(timer);
+            reveal();
+        });
+    }
+
     /* ---------- start ---------- */
 
     function initialize() {
         document.querySelectorAll(".salt-home").forEach(function (home) {
+            home.querySelectorAll(".salt-home-banner[data-salt-banner]").forEach(swapBanner);
             personalize(home);
             var courseId = currentCourseId(home);
             home.querySelectorAll(".salt-module-explorer").forEach(function (explorer) {
