@@ -1,28 +1,33 @@
 {
+    "_how": "Colors from Program_Color_Palettes_Final (Heather Andicochea). primary = PRIMARY, pale = SOFT, light and gray = MEDIUM. secondary is the program's accent; leave it out until the program asks for one. Manufacturing Technology is TBD.",
     "default": "plumbing",
+    "style": {
+        "tabs": "folder",
+        "accordions": "soft"
+    },
     "programs": {
         "plumbing": {
-            "name": "Plumbing",
+            "name": "Plumbing Apprenticeship",
             "primary": "#144992",
             "secondary": "#b32839",
             "light": "#c3d3e8",
             "pale": "#eaf1fb",
-            "gray": "#dddddd",
+            "gray": "#c3d3e8",
             "white": "#ffffff",
             "text": "#262626"
         },
         "hvac": {
-            "name": "HVACR",
+            "name": "HVACR Technician",
             "primary": "#144931",
             "secondary": "#3a3e41",
             "light": "#c3d8ca",
             "pale": "#eaf3ed",
-            "gray": "#e8e8e8",
+            "gray": "#c3d8ca",
             "white": "#ffffff",
             "text": "#262626"
         },
         "electrical": {
-            "name": "Electrical",
+            "name": "Electrical Apprenticeship",
             "primary": "#484959",
             "secondary": "#0062b8",
             "light": "#bcc2ce",
@@ -31,9 +36,288 @@
             "white": "#ffffff",
             "text": "#262626",
             "style": {
-                "tabs": "folder",
                 "cards": "outlined"
             }
+        },
+        "academic-development": {
+            "name": "Academic Development",
+            "primary": "#163969",
+            "light": "#b9c9de",
+            "pale": "#e3eaf3",
+            "gray": "#b9c9de",
+            "white": "#ffffff",
+            "text": "#262626"
+        },
+        "automotive": {
+            "name": "Automotive Technology",
+            "primary": "#5d232f",
+            "light": "#d8bdc4",
+            "pale": "#f3e8eb",
+            "gray": "#d8bdc4",
+            "white": "#ffffff",
+            "text": "#262626"
+        },
+        "automation": {
+            "name": "Automation",
+            "primary": "#980000",
+            "light": "#e2bfc0",
+            "pale": "#f8eaea",
+            "gray": "#e2bfc0",
+            "white": "#ffffff",
+            "text": "#262626"
+        },
+        "business": {
+            "name": "Business",
+            "primary": "#0c574a",
+            "light": "#bed8d1",
+            "pale": "#e8f3f0",
+            "gray": "#bed8d1",
+            "white": "#ffffff",
+            "text": "#262626"
+        },
+        "cdl": {
+            "name": "CDL",
+            "primary": "#203b59",
+            "light": "#c0cfde",
+            "pale": "#e8eef4",
+            "gray": "#c0cfde",
+            "white": "#ffffff",
+            "text": "#262626"
+        },
+        "composites": {
+            "name": "Composites",
+            "primary": "#45605f",
+            "light": "#c4d3d1",
+            "pale": "#eaf1f0",
+            "gray": "#c4d3d1",
+            "white": "#ffffff",
+            "text": "#262626"
+        },
+        "robotics": {
+            "name": "Control System and Robotics",
+            "primary": "#980000",
+            "light": "#e2bfc0",
+            "pale": "#f8eaea",
+            "gray": "#e2bfc0",
+            "white": "#ffffff",
+            "text": "#262626"
+        },
+        "cosmetology": {
+            "name": "Cosmetology",
+            "primary": "#574c78",
+            "light": "#d0c8de",
+            "pale": "#f0edf5",
+            "gray": "#d0c8de",
+            "white": "#ffffff",
+            "text": "#262626"
+        },
+        "culinary": {
+            "name": "Culinary Arts",
+            "primary": "#305c30",
+            "light": "#c5d8c5",
+            "pale": "#edf4ed",
+            "gray": "#c5d8c5",
+            "white": "#ffffff",
+            "text": "#262626"
+        },
+        "data-technology": {
+            "name": "Data Technology",
+            "primary": "#172554",
+            "light": "#c3cbe2",
+            "pale": "#e9ecf6",
+            "gray": "#c3cbe2",
+            "white": "#ffffff",
+            "text": "#262626"
+        },
+        "dental": {
+            "name": "Dental Assisting",
+            "primary": "#006d8f",
+            "light": "#bcd8e2",
+            "pale": "#e8f3f7",
+            "gray": "#bcd8e2",
+            "white": "#ffffff",
+            "text": "#262626"
+        },
+        "diesel": {
+            "name": "Diesel Technology",
+            "primary": "#19413e",
+            "light": "#c2d5d2",
+            "pale": "#e9f1f0",
+            "gray": "#c2d5d2",
+            "white": "#ffffff",
+            "text": "#262626"
+        },
+        "drafting": {
+            "name": "Drafting and Design",
+            "primary": "#0072b2",
+            "light": "#bcd8e9",
+            "pale": "#e8f3fa",
+            "gray": "#bcd8e9",
+            "white": "#ffffff",
+            "text": "#262626"
+        },
+        "emt": {
+            "name": "EMT",
+            "primary": "#8b0000",
+            "light": "#dfc0c0",
+            "pale": "#f8eaea",
+            "gray": "#dfc0c0",
+            "white": "#ffffff",
+            "text": "#262626"
+        },
+        "firefighter": {
+            "name": "Firefighter",
+            "primary": "#8b0000",
+            "light": "#dfc0c0",
+            "pale": "#f8eaea",
+            "gray": "#dfc0c0",
+            "white": "#ffffff",
+            "text": "#262626"
+        },
+        "home-health": {
+            "name": "Home Health Aide",
+            "primary": "#5b72b3",
+            "light": "#c8d1e7",
+            "pale": "#edf0f8",
+            "gray": "#c8d1e7",
+            "white": "#ffffff",
+            "text": "#262626"
+        },
+        "information-technology": {
+            "name": "Information Technology",
+            "primary": "#052e52",
+            "light": "#bed1e0",
+            "pale": "#e8f0f7",
+            "gray": "#bed1e0",
+            "white": "#ffffff",
+            "text": "#262626"
+        },
+        "lash-brow": {
+            "name": "Lash and Brow",
+            "primary": "#476f95",
+            "light": "#c4d1dc",
+            "pale": "#ebf1f7",
+            "gray": "#c4d1dc",
+            "white": "#ffffff",
+            "text": "#262626"
+        },
+        "machining": {
+            "name": "Machining Technology",
+            "primary": "#c44d00",
+            "light": "#e8c8b3",
+            "pale": "#fff0e6",
+            "gray": "#e8c8b3",
+            "white": "#ffffff",
+            "text": "#262626"
+        },
+        "esthetician": {
+            "name": "Master Esthetician",
+            "primary": "#617670",
+            "light": "#c9d6d1",
+            "pale": "#edf2f0",
+            "gray": "#c9d6d1",
+            "white": "#ffffff",
+            "text": "#262626"
+        },
+        "medical-assistant": {
+            "name": "Medical Assistant",
+            "primary": "#9f000f",
+            "light": "#e2c0c5",
+            "pale": "#f8eaec",
+            "gray": "#e2c0c5",
+            "white": "#ffffff",
+            "text": "#262626"
+        },
+        "nail": {
+            "name": "Nail Technician",
+            "primary": "#134f59",
+            "light": "#c2d6d9",
+            "pale": "#e9f2f3",
+            "gray": "#c2d6d9",
+            "white": "#ffffff",
+            "text": "#262626"
+        },
+        "cybersecurity": {
+            "name": "Networking and Cybersecurity",
+            "primary": "#052e52",
+            "light": "#bed1e0",
+            "pale": "#e8f0f7",
+            "gray": "#bed1e0",
+            "white": "#ffffff",
+            "text": "#262626"
+        },
+        "nursing-assistant": {
+            "name": "Nursing Assistant",
+            "primary": "#5b72b3",
+            "light": "#c8d1e7",
+            "pale": "#edf0f8",
+            "gray": "#c8d1e7",
+            "white": "#ffffff",
+            "text": "#262626"
+        },
+        "pharmacy": {
+            "name": "Pharmacy Technician",
+            "primary": "#235554",
+            "light": "#c3d4d3",
+            "pale": "#eaf3f2",
+            "gray": "#c3d4d3",
+            "white": "#ffffff",
+            "text": "#262626"
+        },
+        "phlebotomy": {
+            "name": "Phlebotomy",
+            "primary": "#7d0614",
+            "light": "#dfc2c6",
+            "pale": "#f7ebed",
+            "gray": "#dfc2c6",
+            "white": "#ffffff",
+            "text": "#262626"
+        },
+        "practical-nursing": {
+            "name": "Practical Nursing",
+            "primary": "#104296",
+            "light": "#c1d0e8",
+            "pale": "#eaf0fa",
+            "gray": "#c1d0e8",
+            "white": "#ffffff",
+            "text": "#262626"
+        },
+        "software": {
+            "name": "Software Development",
+            "primary": "#033666",
+            "secondary": "#e66912",
+            "light": "#bed0e1",
+            "pale": "#e8f0f8",
+            "gray": "#bed0e1",
+            "white": "#ffffff",
+            "text": "#262626"
+        },
+        "surgical": {
+            "name": "Surgical Technology",
+            "primary": "#5c74ab",
+            "light": "#c8d1e5",
+            "pale": "#edf0f8",
+            "gray": "#c8d1e5",
+            "white": "#ffffff",
+            "text": "#262626"
+        },
+        "web-design": {
+            "name": "Web and Graphic Design",
+            "primary": "#113740",
+            "light": "#c1d3d6",
+            "pale": "#e9f1f2",
+            "gray": "#c1d3d6",
+            "white": "#ffffff",
+            "text": "#262626"
+        },
+        "welding": {
+            "name": "Welding Technology",
+            "primary": "#005daa",
+            "light": "#bdd5e8",
+            "pale": "#e8f2fa",
+            "gray": "#bdd5e8",
+            "white": "#ffffff",
+            "text": "#262626"
         }
     }
 }
