@@ -12,10 +12,36 @@ programs, and who designs each one.
 ## Who approves
 
 - **Every change needs approval from Trae Durtschi or Wes** before it merges.
-  GitHub enforces this through `.github/CODEOWNERS` and the `main` branch rules.
+  GitHub enforces this through `.github/CODEOWNERS` and the `main` branch
+  ruleset.
+- **Trae and Wes can each merge their own pull requests alone**, so work
+  doesn't stop when one of them is out. GitHub never lets anyone approve their
+  own pull request, so the ruleset lists them (repository admins) in its bypass
+  list, "for pull requests only." They check "Merge without waiting for
+  requirements to be met" on the merge button. Everyone else waits for one of
+  them to approve.
+- Pull requests Claude opens show up under the GitHub account of the person
+  running the session, so that person can't approve them, only bypass-merge
+  them (Trae or Wes) or ask the other to approve.
 - Always work on a branch and open a pull request. Never push to `main`.
 - In the pull request, say what changed, which components or programs it
   affects, and how it was tested.
+
+## Working in Claude Code sessions
+
+- Use the team repositories under **`DTC-EdEx`**. `DurtschiDTCLSA/DTC-Main-SALT`
+  is an old personal copy: don't work in it. Two repositories with the same
+  name can't share one session, so if a session started with the personal
+  copy, start a new one with `DTC-EdEx/DTC-Main-SALT`.
+- To work on SALT and program pages together, start the session with both
+  `DTC-Main-SALT` and `dtc-programs`.
+- **Push before the session ends.** Each session runs on its own temporary
+  computer. Work that is only committed there, or saved as a patch file there,
+  can't be reached from any other session. Push the branch and open a pull
+  request so the work lives on GitHub.
+- Write for designers, not programmers: plain language, short steps, define
+  technical words the first time, and an everyday comparison when a concept
+  is new. Lead with what changed and what the person needs to do.
 
 ## Production by default, Beta only when asked
 
