@@ -5,9 +5,10 @@
       1. salt-program-plumbing  → the program's class (salt-program-hvac, salt-program-electrical, ...)
       2. TEPL 1120 / Plumbing 1B → the course code and name (title bar AND data-salt-welcome)
       3. The banner: data-salt-banner="<program folder>/<course code>" (for example
-         "business/tebp-1500") and the <img> src → the program's shared banner.
-         If dtc-programs has programs/<program>/banners/home-page/<course code>.jpg
-         (or .png), that course banner shows instead.
+         "welding-technology/tewg-1200"). SALT shows dtc-programs'
+         programs/<program>/banners/<course code>.png (or .jpg) if it exists, otherwise
+         the program banner banners/<program name>.png (for example welding.png).
+         The <img> src is only used if neither exists.
       4. Course Description and Course Objectives text
 
     Links marked data-salt-course-path always point at the course the page is in,

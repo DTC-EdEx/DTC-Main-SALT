@@ -5524,27 +5524,47 @@
     });
 
     /* ---------- banner swap (.salt-home-banner[data-salt-banner]) ----------
-       data-salt-banner="<program folder>/<course code>" looks in
-       dtc-programs for programs/<program>/banners/home-page/<course>.jpg
-       (or .png). data-salt-banner="<program folder>/student-lounge" looks
-       for programs/<program>/banners/student-lounge/student-lounge.jpg
-       (or .png). If neither file exists, the <img> keeps the src written
-       in the page (the program's banner), so nothing ever breaks. */
+       Banners live in dtc-programs. <key> is the page's salt-program- name
+       (salt-program-welding -> "welding").
 
-    var BANNER_BASE = "https://dtc-edex.github.io/dtc-programs/programs/";
+       data-salt-banner="<program folder>/<course code>", for example
+       "welding-technology/tewg-1200", uses the first file that exists:
+         1. programs/<program folder>/banners/<course code>.jpg (or .png)
+         2. programs/<program folder>/banners/<key>.jpg (or .png)
+       data-salt-banner="<program folder>/student-lounge" uses:
+         1. student-lounges/banners/<key>.jpg (or .png)
+         2. programs/<program folder>/banners/<key>.jpg (or .png)
+       If none exists, the <img> keeps the src written in the page, so
+       nothing ever breaks. */
 
-    function bannerCandidates(value) {
+    var BANNER_BASE = "https://dtc-edex.github.io/dtc-programs/";
+
+    function bannerProgramKey(banner) {
+        var holder = banner.closest('[class*="salt-program-"]');
+        var match = holder && holder.className.match(/(?:^|\s)salt-program-([a-z0-9-]+)/);
+        return match ? match[1] : "";
+    }
+
+    function bannerCandidates(value, key) {
         value = String(value || "").trim().toLowerCase().replace(/^\/+|\/+$/g, "");
         var cut = value.lastIndexOf("/");
         if (cut < 1) return [];
         var program = value.slice(0, cut);
         var name = value.slice(cut + 1).replace(/\s+/g, "-");
         if (!/^[a-z0-9-]+(\/[a-z0-9-]+)?$/.test(program) || !/^[a-z0-9-]+$/.test(name)) return [];
-        var folder =
-            name === "student-lounge"
-                ? BANNER_BASE + program + "/banners/student-lounge/student-lounge"
-                : BANNER_BASE + program + "/banners/home-page/" + name;
-        return [folder + ".jpg", folder + ".png"];
+        var folder = BANNER_BASE + "programs/" + program + "/banners/";
+        var bases = [];
+        if (name === "student-lounge") {
+            if (key) bases.push(BANNER_BASE + "student-lounges/banners/" + key);
+        } else {
+            bases.push(folder + name);
+        }
+        if (key) bases.push(folder + key);
+        var urls = [];
+        bases.forEach(function (base) {
+            urls.push(base + ".jpg", base + ".png");
+        });
+        return urls;
     }
 
     function probeImage(url) {
@@ -5564,7 +5584,7 @@
         if (banner._saltBannerDone) return;
         banner._saltBannerDone = true;
         var img = banner.querySelector("img");
-        var candidates = bannerCandidates(banner.getAttribute("data-salt-banner"));
+        var candidates = bannerCandidates(banner.getAttribute("data-salt-banner"), bannerProgramKey(banner));
         if (!img || !candidates.length) return;
         /* hide the fallback briefly so it doesn't flash before the swap */
         banner.classList.add("salt-home-banner-loading");
@@ -5573,7 +5593,8 @@
         };
         var timer = setTimeout(reveal, 2000);
         Promise.all(candidates.map(probeImage)).then(function (found) {
-            var url = found[0] || found[1];
+            /* first match in priority order */
+            var url = found.filter(Boolean)[0];
             if (url && img.getAttribute("src") !== url) img.src = url;
             clearTimeout(timer);
             reveal();
