@@ -5,9 +5,12 @@ the Davis Tech Canvas theme loads on **every Canvas page at the college**, in
 browsers and the Canvas mobile app. A change merged into `main` reaches every
 course within about 10 minutes, so work carefully and keep changes small.
 
-Program pages and program-only pilot activities live in a separate
+Program pages and each designer's practice sandbox live in a separate
 repository, `DTC-EdEx/dtc-programs`. Its `CLAUDE.md` describes the team, the
-programs, and who designs each one.
+programs, and who designs each one. **Right now, program pages are HTML only**
+and use only the components and examples in this repository; programs have no
+CSS or JavaScript of their own. Designers try new code only in their own
+sandbox (`sandboxes/<name>/` there).
 
 ## Who approves
 
@@ -105,14 +108,15 @@ scripts. Like any SALT change, Trae or Wes approves. After a design change
 merges, the saved pages in each program's `home-page/` or `student-lounge/`
 folder in `dtc-programs` are updated to match.
 
-## Promoting a pilot activity from dtc-programs
+## Promoting a sandbox experiment from dtc-programs
 
-When a program's pilot activity (`salt-pilot-` classes in
-`programs/<program>/program.js` / `program.css`) has passed its mobile and
-accessibility review:
+When a designer's sandbox experiment (`salt-pilot-` classes in
+`sandboxes/<name>/sandbox.js` / `sandbox.css` in `dtc-programs`) has been
+shown at a team meeting, works on a phone, in the Canvas app, and with a
+keyboard and screen reader, and Trae or Wes agree to add it:
 
 1. Copy it here as a SALT component, renaming `salt-pilot-` to `salt-`.
 2. Add it to the showcase and README. Open the pull request for Trae or Wes.
    Suggest Beta testing if it's large.
-3. After it merges, update the program's pages to the new class names and remove
-   the pilot code from `dtc-programs`, in a separate pull request there.
+3. After it merges, designers can use it on program pages. The designer may
+   remove the experiment from their sandbox in a separate pull request there.
