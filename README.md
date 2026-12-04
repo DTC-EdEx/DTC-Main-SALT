@@ -14,7 +14,7 @@ SALT is the set of reusable Canvas page components (cards, tabs, reveals, games,
 | `Salt.Mobile.4.0.js` | Marks the page as the mobile app, then loads `salt.js` | Rarely |
 | `tools/program-colors.json`, `tools/build-program-colors.js` | Each program's seven colors, and the script that turns them into CSS | A program's colors change |
 | `examples/salt-component-showcase.html` | The approved component showcase page, ready to paste into the Canvas HTML editor | A component is added or changed |
-| `examples/student-lounge/` | The Electrical Student Lounge home page and its pages (Advising and Support, Peer Mentorship, Faculty Contact Info, Course Completion Instructions), ready to paste | You set up a Student Lounge |
+| `examples/student-lounge/` | The Electrical Student Lounge home page and its pages (Advising and Support, Peer Mentorship, Faculty Contact Info, Course Completion Instructions), ready to paste | The original Student Lounge design. Keith's current design is in `student-lounges/examples/` in `DTC-EdEx/dtc-programs` |
 | `examples/home-page-plumbing.html` | A course home page (title bar, banner, quick links, welcome, module explorer), ready to paste into a course's Front Page | You start a new course home page |
 
 The file names keep `4.0` so the Canvas theme never has to change.
@@ -155,12 +155,11 @@ What happens on its own when the page loads (nothing to set up per course):
 - **Welcome message.** `data-salt-welcome="Welcome {name} to TEPL 1120!"` swaps `{name}` for the student's short name, taken from Canvas itself (no API call). If the name isn't available, such as in the mobile app, the heading reads "Welcome to TEPL 1120!".
 - **Module explorer.** `.salt-module-explorer` reads the course's modules through the Canvas API as the signed-in user, so students only see published modules and items, plus their own progress: a green check for finished requirements, an empty circle for unfinished ones, and a lock for locked modules or items. Module buttons are on the left; the selected module's items are on the right. On phones the buttons become a row you swipe sideways. It opens on the first module the student hasn't finished, and remembers the last module picked during the visit. New, renamed, or reordered modules show up without editing the page.
 - **Links to this course.** A link with `data-salt-course-path="modules"` always opens this course's Modules page, even after a course copy.
-- **Banner from dtc-programs.** Add `data-salt-banner` to the banner to use a banner saved in the `DTC-EdEx/dtc-programs` repository. It works like a sticky note on a poster: if the course has its own banner, SALT puts it on top; if not, the page keeps the program banner already in its `<img src>`.
-  - Course home page: `<div class="salt-home-banner" data-salt-banner="business/tebp-1500">` uses `programs/business/banners/home-page/tebp-1500.jpg` (or `.png`) if it exists.
-  - Student Lounge: `data-salt-banner="business/student-lounge"` uses `programs/business/banners/student-lounge/student-lounge.jpg` (or `.png`) if it exists.
-  - UDC programs include their folder: `data-salt-banner="udc-programs/weld/udc-weld-1010"`.
-  - Point the `<img src>` at the program's shared banner, for example `https://dtc-edex.github.io/dtc-programs/programs/business/banners/home-page/tebp.jpg`. That is the banner every course in the program shows when it has no banner of its own.
-  - File names are lowercase with a hyphen: `tebp-1500.jpg`, not `TEBP 1500.jpg`. A new banner shows up about 10 minutes after it's merged in dtc-programs. The banner's `alt` text stays as written in the page.
+- **Banner from dtc-programs.** Add `data-salt-banner` to the banner and SALT picks the right image saved in `DTC-EdEx/dtc-programs`. It works like a sticky note on a poster: the program's banner is the poster, and a course's own banner, if one exists, goes on top. The program's name (`welding`) comes from the page's `salt-program-welding` class.
+  - Course home page: `data-salt-banner="welding-technology/tewg-1200"` uses `programs/welding-technology/banners/tewg-1200.png` if it exists, otherwise the program banner `programs/welding-technology/banners/welding.png`.
+  - Student Lounge: `data-salt-banner="welding-technology/student-lounge"` uses `student-lounges/banners/welding.png` if it exists, otherwise the program banner.
+  - UDC programs include their folder: `data-salt-banner="udc-programs/weld/<course>"` looks in `programs/udc-programs/weld/banners/`.
+  - `.jpg` or `.png`. Names are lowercase with a hyphen: `tewg-1200.png`, not `TEWG 1200.png`. If no file is found, the page keeps the image in its `<img src>`. A new banner shows up about 10 minutes after it's merged. The banner's `alt` text stays as written in the page.
 - **Fallback.** If the API can't be reached (for example in some versions of the Canvas mobile app), the text inside the explorer stays: a link to Modules.
 
 The Course Description and Course Objectives use `<details>`, which opens and closes without JavaScript, so they work everywhere, including the mobile app.
