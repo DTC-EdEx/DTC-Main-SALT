@@ -28,7 +28,7 @@ sandbox (`sandboxes/<name>/` there).
   them (Trae or Wes) or ask the other to approve.
 - Always work on a branch and open a pull request. Never push to `main`.
 - In the pull request, say what changed, which components or programs it
-  affects, and how it was tested.
+  affects, and how it was tested. Fill in `.github/pull_request_template.md`.
 
 ## Working in Claude Code sessions
 
@@ -67,8 +67,14 @@ sandbox (`sandboxes/<name>/` there).
   `node tools/build-program-colors.js`, and paste its contrast report into
   the pull request.
 - **Primary colors come from Heather Andicochea.** A program's **accent** is
-  `secondary`. Its designer requests it after talking with the program's lead
-  instructor. Until then, leave `secondary` out so accents use the primary color.
+  `secondary` and is optional. Until a designer asks, leave `secondary` out so
+  accents use the primary color.
+- **When a designer asks for an accent color**, they give the program, the
+  color, and confirmation that the program's lead instructor agreed. If the
+  lead instructor's OK is missing, ask for it before opening the pull
+  request. Add the color as `secondary`, run the build, and fill in the
+  template's "Accent color" section. If it fails contrast, say so plainly and
+  suggest the closest darker shade that passes. Trae or Wes approve it.
 - `light`, `pale`, and `gray` can be worked out from the primary color the
   same way the existing programs' colors were. Say so in the pull request.
 - Program keys are short (`plumbing`, `hvac`, `electrical`) and become the page
@@ -118,13 +124,21 @@ sandbox (`sandboxes/<name>/` there).
 
 ## Promoting a sandbox experiment from dtc-programs
 
-When a designer's sandbox experiment (`salt-pilot-` classes in
-`sandboxes/<name>/sandbox.js` / `sandbox.css` in `dtc-programs`) has been
-shown at a team meeting, works on a phone, in the Canvas app, and with a
-keyboard and screen reader, and Trae or Wes agree to add it:
+A designer asks for their sandbox experiment (`salt-pilot-` classes in
+`sandboxes/<name>/sandbox.js` / `sandbox.css` in `dtc-programs`) to become
+part of SALT. **Before opening the pull request, get all four from the
+designer.** If one is missing, say what's needed and wait:
+
+- A **link to the Canvas page** in their sandbox course where it works.
+- **What it is and what it does**, in plain words, and which programs want it.
+- Confirmation that **Jodie Ward checked it for accessibility**.
+- Confirmation that it was **checked on a phone, in the Canvas app**.
+
+Then:
 
 1. Copy it here as a SALT component, renaming `salt-pilot-` to `salt-`.
-2. Add it to the showcase and README. Open the pull request for Trae or Wes.
-   Suggest Beta testing if it's large.
+2. Add it to the showcase and README. Open the pull request with the
+   template's "New feature from a sandbox" section filled in, for Trae or
+   Wes. Suggest Beta testing if it's large.
 3. After it merges, designers can use it on program pages. The designer may
    remove the experiment from their sandbox in a separate pull request there.
