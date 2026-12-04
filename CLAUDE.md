@@ -100,13 +100,21 @@ sandbox (`sandboxes/<name>/` there).
 
 ## Home page and Student Lounge examples
 
-`examples/home-page-plumbing.html` and `examples/student-lounge/` are the
-patterns for every course home page and Student Lounge. **Heather Andicochea**
-leads home page design and **Keith Collinwood** leads Student Lounge design.
-They can propose changes to these examples and their `salt-home` styles and
-scripts. Like any SALT change, Trae or Wes approves. After a design change
-merges, the saved pages in each program's `home-page/` or `student-lounge/`
-folder in `dtc-programs` are updated to match.
+- **Course home pages: Heather Andicochea's design, kept here.**
+  `examples/home-page-plumbing.html` is the pattern every course home page is
+  built from, and the `salt-home` styles and scripts give it its look. Heather
+  designs changes to them. Like any SALT change, Trae or Wes approve before it
+  merges, and it must keep the SALT look and feel
+  (`docs/salt-look-and-feel.md` in `dtc-programs`), be accessible, and work
+  on phones and in the Canvas app. After it merges, the saved pages in each
+  program's `home-page/` folder in `dtc-programs` are updated to match.
+- **Student Lounges: Keith Collinwood's design, kept in `dtc-programs`.**
+  Keith's CSS, JavaScript, and example pages live in `student-lounges/` there.
+  They load only in the **Student Lounges** Canvas sub-account, and Keith
+  merges them himself. `examples/student-lounge/` here is the original
+  version his design started from; his copy in `dtc-programs` is the current
+  one. SALT pieces that lounges share with other pages (`salt-home` tabs,
+  contact cards, ...) are still SALT changes.
 
 ## Promoting a sandbox experiment from dtc-programs
 

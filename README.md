@@ -14,7 +14,7 @@ SALT is the set of reusable Canvas page components (cards, tabs, reveals, games,
 | `Salt.Mobile.4.0.js` | Marks the page as the mobile app, then loads `salt.js` | Rarely |
 | `tools/program-colors.json`, `tools/build-program-colors.js` | Each program's seven colors, and the script that turns them into CSS | A program's colors change |
 | `examples/salt-component-showcase.html` | The approved component showcase page, ready to paste into the Canvas HTML editor | A component is added or changed |
-| `examples/student-lounge/` | The Electrical Student Lounge home page and its pages (Advising and Support, Peer Mentorship, Faculty Contact Info, Course Completion Instructions), ready to paste | You set up a Student Lounge |
+| `examples/student-lounge/` | The Electrical Student Lounge home page and its pages (Advising and Support, Peer Mentorship, Faculty Contact Info, Course Completion Instructions), ready to paste | The original Student Lounge design. Keith's current design is in `student-lounges/examples/` in `DTC-EdEx/dtc-programs` |
 | `examples/home-page-plumbing.html` | A course home page (title bar, banner, quick links, welcome, module explorer), ready to paste into a course's Front Page | You start a new course home page |
 
 The file names keep `4.0` so the Canvas theme never has to change.
