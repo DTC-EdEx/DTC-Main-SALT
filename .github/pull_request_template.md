@@ -1,38 +1,23 @@
 <!--
-Every SALT change loads on every Canvas page at the college, so Trae or Wes
-approve it. Fill in the section that fits and delete the others.
+Every SALT change loads on every Canvas page at the college. Only Trae or Wes
+make and approve SALT changes; designers send requests in Microsoft Teams.
 -->
 
-## What kind of change
+## Request
 
-- [ ] A new feature from a designer's sandbox
-- [ ] An accent color for a program
-- [ ] Something else (a fix, a home page design change, ...)
+- **Requested by:** <!-- designer's name, or "Trae" / "Wes" -->
+- **Canvas page:** <!-- link to the page they're trying to change -->
+- **What should change:** <!-- plain words, from the request (screenshot is in Teams) -->
 
-## New feature from a sandbox
+## What changed
 
-- **Canvas page where it works:** <!-- link to the page in your sandbox course -->
-- **What it is and what it does:** <!-- plain words; which programs want it -->
-- **Designer:**
-- [ ] Shown at a team meeting
-- [ ] Jodie Ward checked it for accessibility (keyboard, screen reader, contrast)
-- [ ] Checked on a phone, in the Canvas app
-- [ ] Added to `examples/salt-component-showcase.html` and the README
-
-## Accent color for a program
-
-- **Program and class:** <!-- e.g. Welding, salt-program-welding -->
-- **Color:** <!-- hex code, and where it came from -->
-- [ ] The program's lead instructor agreed to this accent
-- [ ] Contrast report from `node tools/build-program-colors.js` is pasted below
-
-## Something else
-
-- **What changed and why:**
+- **Change:**
 - **Components or programs it affects:**
+- **Accent color only:** <!-- program, color, lead instructor agreed; paste the contrast report from `node tools/build-program-colors.js` below -->
 
 ## How it was tested
 
 - [ ] `node --check` on any JavaScript changed
-- [ ] Works with keyboard only (Tab, Enter, Space, Esc)
+- [ ] Works with keyboard only (Tab, Enter, Space, Esc), visible focus
 - [ ] Works on a phone and in the Canvas app
+- [ ] `examples/salt-component-showcase.html` and the README updated (if a component changed)

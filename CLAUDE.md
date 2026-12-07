@@ -5,15 +5,19 @@ the Davis Tech Canvas theme loads on **every Canvas page at the college**, in
 browsers and the Canvas mobile app. A change merged into `main` reaches every
 course within about 10 minutes, so work carefully and keep changes small.
 
-Program pages and each designer's practice sandbox live in a separate
+Program pages and their profiles live in a separate
 repository, `DTC-EdEx/dtc-programs`. Its `CLAUDE.md` describes the team, the
-programs, and who designs each one. **Right now, program pages are HTML only**
-and use only the components and examples in this repository; programs have no
-CSS or JavaScript of their own. Designers try new code only in their own
-sandbox (`sandboxes/<name>/` there).
+programs, and who designs each one. **For about the next 6 months (decided
+December 2026), designers create HTML only**, using the components and
+examples in this repository. Nobody but Trae and Wes writes CSS or
+JavaScript, here or anywhere else that loads in Canvas.
 
 ## Who approves
 
+- **Only Trae Durtschi and Wes change this repository.** Designers send Trae
+  requests in Microsoft Teams instead of opening pull requests (see
+  "Requests from designers" below). If a designer asks you to change SALT,
+  don't open a pull request: help them write the request.
 - **Every change needs approval from Trae Durtschi or Wes** before it merges.
   GitHub enforces this through `.github/CODEOWNERS` and the `main` branch
   ruleset.
@@ -69,12 +73,11 @@ sandbox (`sandboxes/<name>/` there).
 - **Primary colors come from Heather Andicochea.** A program's **accent** is
   `secondary` and is optional. Until a designer asks, leave `secondary` out so
   accents use the primary color.
-- **When a designer asks for an accent color**, they give the program, the
-  color, and confirmation that the program's lead instructor agreed. If the
-  lead instructor's OK is missing, ask for it before opening the pull
-  request. Add the color as `secondary`, run the build, and fill in the
-  template's "Accent color" section. If it fails contrast, say so plainly and
-  suggest the closest darker shade that passes. Trae or Wes approve it.
+- **Accent colors are requested by designers in Microsoft Teams**, with the
+  program, the color, and the lead instructor's OK. When Trae or Wes add one,
+  add it as `secondary`, run the build, and paste the contrast report into
+  the pull request. If it fails contrast, say so plainly and suggest the
+  closest darker shade that passes.
 - `light`, `pale`, and `gray` can be worked out from the primary color the
   same way the existing programs' colors were. Say so in the pull request.
 - Program keys are short (`plumbing`, `hvac`, `electrical`) and become the page
@@ -109,36 +112,24 @@ sandbox (`sandboxes/<name>/` there).
 - **Course home pages: Heather Andicochea's design, kept here.**
   `examples/home-page-plumbing.html` is the pattern every course home page is
   built from, and the `salt-home` styles and scripts give it its look. Heather
-  designs changes to them. Like any SALT change, Trae or Wes approve before it
-  merges, and it must keep the SALT look and feel
-  (`docs/salt-look-and-feel.md` in `dtc-programs`), be accessible, and work
-  on phones and in the Canvas app. After it merges, the saved pages in each
-  program's `home-page/` folder in `dtc-programs` are updated to match.
+  asks for design changes as requests (below); Trae or Wes make them,
+  keeping them accessible and working on phones and in the Canvas app. After
+  a change merges, the saved pages in each program's `home-page/` folder in
+  `dtc-programs` are updated to match.
 - **Student Lounges: Keith Collinwood's design, kept in `dtc-programs`.**
-  Keith's CSS, JavaScript, and example pages live in `student-lounges/` there.
-  They load only in the **Student Lounges** Canvas sub-account, and Keith
-  merges them himself. `examples/student-lounge/` here is the original
-  version his design started from; his copy in `dtc-programs` is the current
-  one. SALT pieces that lounges share with other pages (`salt-home` tabs,
-  contact cards, ...) are still SALT changes.
+  Keith's HTML example pages live in `student-lounges/examples/` there.
+  `examples/student-lounge/` here is the original version his design started
+  from. The Student Lounges load only SALT, like every other sub-account.
 
-## Promoting a sandbox experiment from dtc-programs
+## Requests from designers
 
-A designer asks for their sandbox experiment (`salt-pilot-` classes in
-`sandboxes/<name>/sandbox.js` / `sandbox.css` in `dtc-programs`) to become
-part of SALT. **Before opening the pull request, get all four from the
-designer.** If one is missing, say what's needed and wait:
+Designers send Trae a message in Microsoft Teams. When Trae or Wes bring one
+into a session, it should include:
 
-- A **link to the Canvas page** in their sandbox course where it works.
-- **What it is and what it does**, in plain words, and which programs want it.
-- Confirmation that **Jodie Ward checked it for accessibility**.
-- Confirmation that it was **checked on a phone, in the Canvas app**.
+- **A change to SALT's CSS or JavaScript:** a link to the Canvas page they're
+  trying to change, a description of what should change, and a screenshot.
+- **An accent color:** the program, the color, and that the program's lead
+  instructor agreed.
 
-Then:
-
-1. Copy it here as a SALT component, renaming `salt-pilot-` to `salt-`.
-2. Add it to the showcase and README. Open the pull request with the
-   template's "New feature from a sandbox" section filled in, for Trae or
-   Wes. Suggest Beta testing if it's large.
-3. After it merges, designers can use it on program pages. The designer may
-   remove the experiment from their sandbox in a separate pull request there.
+Put the Canvas link and description in the pull request ("Request" section
+of the template). If something is missing, say what before changing code.
