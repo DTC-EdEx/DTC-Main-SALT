@@ -6117,20 +6117,64 @@ dialog.salt-card-dialog::backdrop {
     color: var(--salt-text) !important;
 }
 
-/* Incorrect feedback */
+/* Feedback (back of the card): a light tint with a darker border and a
+   thicker top edge, plus a check or an X before the heading, so the result
+   doesn't rely on color alone. Same colors in every program. */
+.salt-page .salt-answer-cards .salt-flashcard-back {
+    --salt-answer-ink: #8f2f25;
+    --salt-answer-edge: #a63d32;
+    --salt-answer-tint: #fcf1ef;
+    background: var(--salt-answer-tint) !important;
+    border-color: var(--salt-answer-edge) !important;
+    border-top-width: 6px !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+/* Incorrect feedback: soft brick */
 .salt-page .salt-answer-incorrect .salt-flashcard-back {
-    background: var(--salt-error) !important;
-    border-color: var(--salt-error) !important;
+    --salt-answer-ink: #8f2f25;
+    --salt-answer-edge: #a63d32;
+    --salt-answer-tint: #fcf1ef;
 }
 
-/* Correct feedback */
+/* Correct feedback: soft sage */
 .salt-page .salt-answer-correct .salt-flashcard-back {
-    background: #24613b !important;
-    border-color: #24613b !important;
+    --salt-answer-ink: #1f5c40;
+    --salt-answer-edge: #2f7a56;
+    --salt-answer-tint: #edf6f1;
 }
 
-.salt-page .salt-answer-cards .salt-flashcard-back :is(h3, h4, p, strong) {
-    color: var(--salt-white) !important;
+.salt-page .salt-answer-cards .salt-flashcard-back :is(p, strong) {
+    color: var(--salt-text) !important;
+}
+
+.salt-page .salt-answer-cards .salt-flashcard-back :is(h3, h4) {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--salt-answer-ink) !important;
+}
+
+.salt-page .salt-answer-cards .salt-flashcard-back :is(h3, h4)::before {
+    content: "\2715";
+    content: "\2715" / "";
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--salt-answer-edge);
+    color: var(--salt-white);
+    font-size: 0.95rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.salt-page .salt-answer-correct .salt-flashcard-back :is(h3, h4)::before {
+    content: "\2713";
+    content: "\2713" / "";
 }
 
 .salt-page .salt-answer-cards .salt-flashcard-face h4 {

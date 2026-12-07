@@ -81,7 +81,7 @@ The sheet's LIGHT GRAY (`#e8e8e8`) isn't needed: SOFT and MEDIUM cover the tab a
 <div class="salt-page salt-program-plumbing">
 ```
 
-A page with no program class uses the default colors (currently Plumbing). Answer feedback (correct green, incorrect red) stays the same in every program. Manufacturing Technology's palette is still to be decided.
+A page with no program class uses the default colors (currently Plumbing). Answer card feedback (a light green card with a check for correct, a light red card with an X for incorrect) stays the same in every program. Manufacturing Technology's palette is still to be decided.
 
 | Program | Page class | Primary | Accent |
 | --- | --- | --- | --- |
