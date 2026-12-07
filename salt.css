@@ -8771,6 +8771,41 @@ dialog.salt-card-dialog::backdrop {
     height: clamp(200px, 30vw, 260px) !important;
     min-height: 200px !important;
 }
+/* Scenario game, text only: the scenario fills the window and there is no image. */
+.salt-page .salt-id-game .salt-id-text-only .salt-id-scenario-box {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 12px;
+    min-height: 180px;
+    margin: 0 0 16px;
+    padding: 20px 24px;
+    border: 1px solid var(--salt-gray-strong);
+    border-left: 6px solid var(--salt-primary);
+    border-radius: 10px;
+    background: var(--salt-pale);
+    color: var(--salt-primary-dark);
+}
+.salt-page .salt-id-game .salt-id-text-only .salt-id-scenario-box > * {
+    margin: 0 !important;
+}
+.salt-page .salt-id-game .salt-id-text-only .salt-id-scenario {
+    padding: 0 !important;
+    border: 0;
+    background: transparent !important;
+    font-size: 1.15rem;
+}
+@media (max-width: 650px) {
+    .salt-page .salt-id-game .salt-id-text-only .salt-id-scenario-box {
+        min-height: 140px;
+        padding: 16px 18px;
+    }
+}
+@media (forced-colors: active) {
+    .salt-page .salt-id-game .salt-id-text-only .salt-id-scenario-box {
+        border: 2px solid CanvasText;
+    }
+}
 
 /* Shared small action buttons. */
 .salt-page :is(.salt-term-tools, .salt-reveal-group-tools, .salt-checklist-footer) button {

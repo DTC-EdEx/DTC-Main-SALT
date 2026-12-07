@@ -630,6 +630,32 @@
                         </div>
                     </div>
                 </div>
+                <h3><br />Text-Only Version</h3>
+                <p>When there is no image, put the scenario in a <code>salt-id-scenario</code> paragraph and leave out the image. The scenario fills the window and the Enlarge button is hidden.</p>
+                <div class="salt-id-game" data-question="Which workplace skill does this scenario show?" data-choices-label="Choose the workplace skill the scenario shows">
+                    <div class="salt-id-source">
+                        <div class="salt-id-item" data-term="Soft Skills" data-wrong-one="Technical Skills" data-wrong-two="Safety Compliance">
+                            <p class="salt-id-scenario"><strong>Workplace scenario:</strong> A coworker is frustrated about a schedule change. You listen, restate their concern, and work together on a solution.</p>
+                            <p class="salt-id-explanation">Listening, restating concerns, and solving problems together are soft skills: the people skills that help any team work well.</p>
+                        </div>
+                        <div class="salt-id-item" data-term="Safety Compliance" data-wrong-one="Soft Skills" data-wrong-two="Time Management">
+                            <p class="salt-id-scenario"><strong>Workplace scenario:</strong> Before starting the lathe, you put on safety glasses, tie back loose sleeves, and check that the guard is in place.</p>
+                            <p class="salt-id-explanation">Checking PPE and machine guards before work begins is safety compliance. It protects you and the people around you.</p>
+                        </div>
+                        <div class="salt-id-item" data-term="Time Management" data-wrong-one="Safety Compliance" data-wrong-two="Technical Skills">
+                            <p class="salt-id-scenario"><strong>Workplace scenario:</strong> You have three lab tasks due Friday. You break them into steps, estimate each one, and schedule them across the week.</p>
+                            <p class="salt-id-explanation">Breaking work into steps and planning when each happens is time management. It keeps big tasks from piling up at the end.</p>
+                        </div>
+                        <div class="salt-id-item" data-term="Technical Skills" data-wrong-one="Time Management" data-wrong-two="Soft Skills">
+                            <p class="salt-id-scenario"><strong>Workplace scenario:</strong> You read a wiring diagram, choose the correct wire gauge, and test the circuit with a multimeter.</p>
+                            <p class="salt-id-explanation">Reading diagrams and using test equipment are technical skills, the hands-on knowledge specific to a trade.</p>
+                        </div>
+                        <div class="salt-id-item" data-term="Professionalism" data-wrong-one="Soft Skills" data-wrong-two="Time Management">
+                            <p class="salt-id-scenario"><strong>Workplace scenario:</strong> You arrive at your externship 10 minutes early, in the required uniform, and silence your phone before your shift.</p>
+                            <p class="salt-id-explanation">Arriving early, dressing to the standard, and limiting distractions show professionalism: the habits employers notice first.</p>
+                        </div>
+                    </div>
+                </div>
             </section>
             <!-- ===================== SORTING GAME ===================== -->
             <section id="sorting" class="salt-section">
@@ -812,7 +838,7 @@
                             </tr>
                             <tr>
                                 <th scope="row">Image identification / scenario game</th>
-                                <td>Distinguish pictured items or use a clear scenario to select an answer and review feedback. Use <code>data-question</code> to change the question for scenario games.</td>
+                                <td>Distinguish pictured items or use a clear scenario to select an answer and review feedback. Each item can be image only, scenario and image, or text only (a <code>salt-id-scenario</code> paragraph with no image). Use <code>data-question</code> to change the question.</td>
                                 <td>Visual differences are unclear, choices are ambiguous, or scores must be recorded in Canvas.</td>
                             </tr>
                             <tr>
