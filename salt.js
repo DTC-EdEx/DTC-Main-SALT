@@ -3629,9 +3629,12 @@
                 gradient.setAttribute("x2", box.x + 4);
                 gradient.setAttribute("y1", "0");
                 gradient.setAttribute("y2", "0");
-                /* Only join the bottom edges when they actually align. */
-                var lastTabAtBottom =
-                    selected === tabs[tabs.length - 1] && Math.abs(tab.bottom - box.bottom) <= 2;
+                /* Join the bottom edges when the last tab sits near the panel bottom.
+                   A small gap is too short for a curved junction and would draw a notch,
+                   so the tab outline extends down to meet the panel's bottom line. */
+                var gap = box.bottom - tab.bottom;
+                var lastTabAtBottom = selected === tabs[tabs.length - 1] && gap < 28;
+                if (lastTabAtBottom) box.bottom = Math.max(box.bottom, tab.bottom);
 
                 path.setAttribute("d", outline(box, tab, selected === tabs[0], lastTabAtBottom));
             }
