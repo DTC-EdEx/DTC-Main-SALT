@@ -11,7 +11,7 @@ window.SALT_MOBILE_APP = true;
     var base =
         current && current.src
             ? current.src
-            : "https://durtschidtclsa.github.io/DTC-Main-SALT/Salt.Mobile.4.0.js";
+            : "https://dtc-edex.github.io/DTC-Main-SALT/Salt.Mobile.4.0.js";
     var query = base.indexOf("?") > -1 ? base.slice(base.indexOf("?")) : "";
     var script = document.createElement("script");
     script.src = base.split("?")[0].replace(/[^/]*$/, "salt.js") + query;
