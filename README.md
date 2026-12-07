@@ -141,10 +141,45 @@ Accessibility is checked automatically against WCAG 2.2 AA (4.5:1 for text). If 
 - Every interactive control works with Tab, Enter, and Space. Test new pages with a keyboard and on a phone.
 - Optional settings use `data-` attributes, which Canvas keeps:
   - `data-caption-lines="6"` on `.salt-image-card-grid`: caption lines shown before "Read more".
-  - `data-question` and `data-choices-label` on `.salt-id-game`: the question shown for scenario games.
+  - `data-question` and `data-choices-label` on `.salt-id-game`: the question shown for the whole game. Add `data-question` to one `.salt-id-item` to give that item its own question.
   - `data-salt-expand-all` on `.salt-reveal-group`: adds Open all / Close all.
   - `data-salt-filter="Filter components"` on `.salt-table-container`: adds a filter box.
   - `data-title` on `.salt-checklist`: the checklist heading.
+
+## Image / Scenario Game layouts
+
+Each item in a `.salt-id-game` picks its layout from what you put in it, so a designer only changes the HTML. Items in one game can mix layouts. Every item still needs `data-term`, `data-wrong-one`, `data-wrong-two`, and a `.salt-id-explanation`, and a game needs 5–40 items.
+
+| Layout | What to put in the item | What students see |
+| --- | --- | --- |
+| Image only | `.salt-id-visual` with an `<img>` | The image in the window (select to enlarge), 3 choices below |
+| Scenario and image | `.salt-id-visual` with a `<p class="salt-id-scenario">` and an `<img>` | Scenario text above the image, 3 choices below |
+| Text only | A `<p class="salt-id-scenario">` (no `.salt-id-visual`, no image) | The scenario fills the window, 3 choices below, no Enlarge button |
+
+```html
+<!-- Image only -->
+<div class="salt-id-item" data-term="Micron Gauge" data-wrong-one="Compound Gauge" data-wrong-two="Refrigerant Scale">
+    <div class="salt-id-visual salt-image-container"><img src="..." alt="..." /></div>
+    <p class="salt-id-explanation">Why the answer is right.</p>
+</div>
+
+<!-- Scenario and image -->
+<div class="salt-id-item" data-term="Micron Gauge" data-wrong-one="Compound Gauge" data-wrong-two="Refrigerant Scale">
+    <div class="salt-id-visual salt-image-container">
+        <p class="salt-id-scenario"><strong>Job scenario:</strong> ...</p>
+        <img src="..." alt="..." />
+    </div>
+    <p class="salt-id-explanation">Why the answer is right.</p>
+</div>
+
+<!-- Text only -->
+<div class="salt-id-item" data-term="Micron Gauge" data-wrong-one="Compound Gauge" data-wrong-two="Refrigerant Scale">
+    <p class="salt-id-scenario"><strong>Job scenario:</strong> ...</p>
+    <p class="salt-id-explanation">Why the answer is right.</p>
+</div>
+```
+
+Use `class="salt-id-scenario"` for scenario text rather than inline styles: it gets the program colors, sits outside the enlarge button so screen readers read it, and works in the text-only layout. If a game has no `data-question`, image items ask "Which item is pictured?" and text-only items ask "Which answer best fits this scenario?"
 
 ## Course home pages
 

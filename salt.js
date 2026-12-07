@@ -2256,10 +2256,18 @@
                 ];
                 var visual = el.querySelector(".salt-id-visual");
                 var explanation = el.querySelector(".salt-id-explanation");
+                // Scenario text written outside .salt-id-visual (text-only items).
+                var scenarios = Array.from(el.querySelectorAll(".salt-id-scenario")).filter(
+                    function (text) {
+                        return !visual || !visual.contains(text);
+                    }
+                );
                 return {
                     term: term,
                     distractors: distractors,
                     visual: visual,
+                    scenarios: scenarios,
+                    question: (el.dataset.question || "").trim(),
                     explanation: explanation ? explanation.textContent.trim() : ""
                 };
             });
@@ -2269,7 +2277,7 @@
                 items.some(function (item) {
                     return (
                         !item.term ||
-                        !item.visual ||
+                        (!item.visual && !item.scenarios.length) ||
                         !item.explanation ||
                         item.distractors.some(function (v) {
                             return !v;
@@ -2287,7 +2295,7 @@
                         node(
                             "p",
                             "salt-id-error",
-                            "Activity setup needs attention: include 5–40 items, each with a visual, explanation, correct term, and two distinct incorrect terms."
+                            "Activity setup needs attention: include 5–40 items, each with an image or scenario text, an explanation, correct term, and two distinct incorrect terms."
                         )
                     );
                 return;
@@ -2300,7 +2308,7 @@
             var scoreValue = node("strong", "", "0 answered");
             score.append(node("span", "", "First-attempt score"), scoreValue);
             top.append(progress, score);
-            var questionText = (host.dataset.question || "Which item is pictured?").trim();
+            var questionText = (host.dataset.question || "").trim();
             var heading = node("h3", "salt-id-question", questionText);
             heading.tabIndex = -1;
             // Scenario text stays outside the image button so screen readers can read it.
@@ -2346,16 +2354,43 @@
             host.append(panel, dialog);
             source.hidden = true;
             var round, mode;
+            function hasImage(item) {
+                return !!(item.visual && item.visual.querySelector("img"));
+            }
             function showGameImage(item) {
-                var visual = item.visual.cloneNode(true);
+                var visual = item.visual
+                    ? item.visual.cloneNode(true)
+                    : document.createElement("div");
 
-                var scenarioText = visual.querySelectorAll(".salt-id-scenario");
+                var scenarioText = Array.from(visual.querySelectorAll(".salt-id-scenario")).concat(
+                    item.scenarios.map(function (text) {
+                        return text.cloneNode(true);
+                    })
+                );
                 scenarioBox.replaceChildren();
                 scenarioText.forEach(function (text) {
                     scenarioBox.appendChild(text);
                 });
-                scenarioBox.hidden = !scenarioText.length;
+                var textOnly = !visual.querySelector("img");
+                if (textOnly) {
+                    // No image: any other text in the visual joins the scenario window.
+                    Array.from(visual.childNodes).forEach(function (child) {
+                        if (child.nodeType === 1 || child.textContent.trim())
+                            scenarioBox.appendChild(child);
+                    });
+                }
+                scenarioBox.hidden = !scenarioBox.childNodes.length;
+                panel.classList.toggle("salt-id-text-only", textOnly);
                 visualArea.classList.toggle("salt-id-has-scenario", scenarioText.length > 0);
+                if (textOnly) {
+                    // Text-only items have nothing to enlarge.
+                    visualArea.replaceChildren();
+                    visualArea.hidden = true;
+                    enlarge.hidden = true;
+                    choices.inert = false;
+                    return;
+                }
+                enlarge.hidden = false;
 
                 visual.querySelectorAll(".salt-lightbox").forEach(function (img) {
                     img.classList.remove("salt-lightbox");
@@ -2448,10 +2483,13 @@
                     (s.index + 1) +
                     " of " +
                     s.total;
-                heading.textContent = questionText;
+                heading.textContent =
+                    item.question ||
+                    questionText ||
+                    (hasImage(item)
+                        ? "Which item is pictured?"
+                        : "Which answer best fits this scenario?");
                 showGameImage(item);
-                enlarge.hidden = false;
-                visualArea.hidden = false;
                 choices.hidden = false;
                 choices.replaceChildren();
                 feedback.replaceChildren();
@@ -2542,6 +2580,7 @@
                 }
                 heading.textContent = "Round complete";
                 scenarioBox.hidden = true;
+                panel.classList.remove("salt-id-text-only");
                 progress.textContent =
                     mode === "review" ? "Missed-item practice complete" : "Practice complete";
                 choices.hidden = true;
@@ -2593,6 +2632,7 @@
                 if (!visualArea.disabled) enlarge.click();
             });
             enlarge.addEventListener("click", function () {
+                if (!hasImage(round.current())) return;
                 largeVisual.replaceChildren(round.current().visual.cloneNode(true));
                 largeVisual.querySelectorAll(".salt-lightbox").forEach(function (img) {
                     img.classList.remove("salt-lightbox");
