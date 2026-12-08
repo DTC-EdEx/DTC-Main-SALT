@@ -7,10 +7,12 @@ course within about 10 minutes, so work carefully and keep changes small.
 
 Program pages and their profiles live in a separate
 repository, `DTC-EdEx/dtc-programs`. Its `CLAUDE.md` describes the team, the
-programs, and who designs each one. **For about the next 6 months (decided
-December 2026), designers create HTML only**, using the components and
-examples in this repository. Nobody but Trae and Wes writes CSS or
-JavaScript, here or anywhere else that loads in Canvas.
+programs, and who designs each one. **Since December 8, 2026, designers may
+write CSS and JavaScript for their own programs' sub-accounts** (in
+`dtc-programs`, reviewed by Jodie Ward for accessibility), and everyone has
+a free-range Development sub-account. **This repository is still changed
+only by Trae and Wes.** Program code that other programs could use may be
+proposed for SALT ("Program code proposed for SALT" below).
 
 ## Who approves
 
@@ -116,10 +118,11 @@ JavaScript, here or anywhere else that loads in Canvas.
   keeping them accessible and working on phones and in the Canvas app. After
   a change merges, the saved pages in each program's `home-page/` folder in
   `dtc-programs` are updated to match.
-- **Student Lounges: Keith Collinwood's design, kept in `dtc-programs`.**
-  Keith's HTML example pages live in `student-lounges/examples/` there.
-  `examples/student-lounge/` here is the original version his design started
-  from. The Student Lounges load only SALT, like every other sub-account.
+- **Student Lounges: Wes's design and code, kept in `dtc-programs`.**
+  The example pages live in `student-lounges/examples/` there, and the
+  Student Lounges sub-account also loads `student-lounges.css` / `.js` from
+  there, after SALT. `examples/student-lounge/` here is the original version
+  the design started from. Keith builds each program's lounge pages.
 
 ## Requests from designers
 
@@ -133,3 +136,17 @@ into a session, it should include:
 
 Put the Canvas link and description in the pull request ("Request" section
 of the template). If something is missing, say what before changing code.
+
+## Program code proposed for SALT
+
+A designer may check **"Propose for SALT"** on a `dtc-programs` pull request
+for their program's `program.css` / `program.js`, after Jodie approved it.
+Trae or Wes decide whether to adopt it. To adopt it:
+
+1. Copy it into `salt.css` / `salt.js`, renaming `salt-pilot-` to `salt-`.
+   Follow every rule above: scoped to `.salt-` classes, loads once,
+   keyboard and screen-reader ready, phones and the Canvas app.
+2. Add it to the showcase and the README.
+3. In the pull request, link the `dtc-programs` pull request and Jodie's
+   approval, and list the programs that used it. Those programs then remove
+   their copy from `program.css` / `program.js`, so it doesn't load twice.
