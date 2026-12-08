@@ -1354,6 +1354,25 @@
 }
 
 /* =========================================================
+   STANDALONE IMAGE SIZE LIMITS
+   A standalone image shows at most 600px wide and 500px tall,
+   keeping its shape (never stretched or cropped). Small images
+   stay at their real size instead of being blown up. Selecting
+   the image still opens the full-size view in the lightbox.
+   Images in components (paragraph images, cards, carousels,
+   the image game, flip cards, dialogs) keep their own sizing.
+   ========================================================= */
+
+.salt-page .salt-section .salt-image-container:not(.salt-text-image *, .salt-image-card *, .salt-card-dialog *, .salt-carousel *, .salt-id-game *, .salt-flashcard *, .salt-flip *) > img.salt-image {
+    width: auto !important;
+    max-width: min(100%, 600px) !important;
+    height: auto !important;
+    max-height: 500px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+}
+
+/* =========================================================
    10. OBJECTIVES
    ========================================================= */
 
