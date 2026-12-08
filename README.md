@@ -139,6 +139,15 @@ Accessibility is checked automatically against WCAG 2.2 AA (4.5:1 for text). If 
 
 - Canvas removes `<button>`, `<input>`, and most scripts from page HTML. Author components with the `<div>` and `<span>` patterns in the showcase page; `salt.js` turns them into real, keyboard-accessible controls when the page loads.
 - Every interactive control works with Tab, Enter, and Space. Test new pages with a keyboard and on a phone.
+- **Images: put the settings on the frame, not the picture.** When someone replaces a picture in the Canvas editor, Canvas throws away the old `<img>` tag along with its class and caption. The frame `<div>` around it stays. So for a standalone image or an image in a paragraph, put `salt-image-lightbox` and `data-caption` on the frame, and SALT adds `salt-image salt-lightbox` and the caption to whatever picture is inside when the page loads:
+
+  ```html
+  <div class="salt-image-container salt-image-center salt-image-lightbox" data-caption="Short caption shown when the image is enlarged.">
+    <img src="https://davistech.instructure.com/courses/COURSE-ID/files/FILE-ID/preview" alt="What the image shows." />
+  </div>
+  ```
+
+  To swap a placeholder, click the picture in the editor and insert the new one from **Images**. Don't delete the picture first, or the editor may remove the frame too. The older pattern (`class="salt-image salt-lightbox"` and `data-caption` on the `<img>`) still works. Image cards, carousels, and the image game keep their own markup.
 - Optional settings use `data-` attributes, which Canvas keeps:
   - `data-caption-lines="6"` on `.salt-image-card-grid`: caption lines shown before "Read more".
   - `data-question` and `data-choices-label` on `.salt-id-game`: the question shown for the whole game. Add `data-question` to one `.salt-id-item` to give that item its own question.
