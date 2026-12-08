@@ -147,7 +147,7 @@ Accessibility is checked automatically against WCAG 2.2 AA (4.5:1 for text). If 
   </div>
   ```
 
-  To swap a placeholder, click the picture in the editor and insert the new one from **Images**. Don't delete the picture first, or the editor may remove the frame too. The older pattern (`class="salt-image salt-lightbox"` and `data-caption` on the `<img>`) still works. Image cards, carousels, and the image game keep their own markup.
+  To swap a placeholder, click the picture in the editor and insert the new one from **Images**. Don't delete the picture first, or the editor may remove the frame too. Standalone images show at most 600 pixels wide and 500 pixels tall, keeping their shape; smaller images stay at their real size. Selecting one opens the full-size view. The older pattern (`class="salt-image salt-lightbox"` and `data-caption` on the `<img>`) still works. Image cards, carousels, and the image game keep their own markup.
 - Optional settings use `data-` attributes, which Canvas keeps:
   - `data-caption-lines="6"` on `.salt-image-card-grid`: caption lines shown before "Read more".
   - `data-question` and `data-choices-label` on `.salt-id-game`: the question shown for the whole game. Add `data-question` to one `.salt-id-item` to give that item its own question.
