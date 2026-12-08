@@ -1221,10 +1221,36 @@
         overlay._saltReturnFocus = null;
     }
 
+    /* Images whose frame carries the settings (.salt-image-lightbox).
+       Canvas replaces the whole <img> when someone swaps a picture in the
+       editor, which drops its class and data-caption. The frame <div>
+       stays, so SALT copies the settings from the frame to the image
+       inside it. Frames without .salt-image-lightbox are left alone. */
+    function adoptFramedImages() {
+        document
+            .querySelectorAll(".salt-page .salt-image-container.salt-image-lightbox")
+            .forEach(function (frame) {
+                // Cards, carousels and the image game have their own image setup.
+                if (frame.closest(".salt-image-card, .salt-carousel, .salt-id-game, a, button")) return;
+
+                var caption = frame.getAttribute("data-caption");
+
+                frame.querySelectorAll("img").forEach(function (image) {
+                    image.classList.add("salt-image", "salt-lightbox");
+
+                    if (caption && !image.hasAttribute("data-caption")) {
+                        image.setAttribute("data-caption", caption);
+                    }
+                });
+            });
+    }
+
     function setupImageLightbox() {
         if (window.SALTFrameworkState.lightboxEventsBound) return;
 
         function prepareImages() {
+            adoptFramedImages();
+
             document.querySelectorAll(".salt-page img.salt-lightbox").forEach(function (image) {
                 // Cards and the image game have their own controls.
                 if (image.closest(".salt-image-card, .salt-id-game, button, a")) return;
