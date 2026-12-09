@@ -9,8 +9,10 @@ Program pages and their profiles live in a separate
 repository, `DTC-EdEx/dtc-programs`. Its `CLAUDE.md` describes the team, the
 programs, and who designs each one. **Since December 8, 2026, designers may
 write CSS and JavaScript for their own programs' sub-accounts** (in
-`dtc-programs`, reviewed by Jodie Ward for accessibility), and everyone has
-a free-range Development sub-account. **This repository is still changed
+`dtc-programs`). Since December 9, 2026, each designer checks their own
+pages and code for accessibility and phones, and another designer approves
+every program code change; Jodie Ward is the accessibility expert they ask.
+Everyone has a free-range Development sub-account. **This repository is still changed
 only by Trae and Wes.** Program code that other programs could use may be
 proposed for SALT ("Program code proposed for SALT" below).
 
@@ -140,13 +142,16 @@ of the template). If something is missing, say what before changing code.
 ## Program code proposed for SALT
 
 A designer may check **"Propose for SALT"** on a `dtc-programs` pull request
-for their program's `program.css` / `program.js`, after Jodie approved it.
-Trae or Wes decide whether to adopt it. To adopt it:
+for their program's `program.css` / `program.js`. **Jodie reviews every
+proposal for accessibility** before it is adopted, because SALT runs on
+every page at the college (program code itself only needs another
+designer's approval). Then Trae or Wes decide whether to adopt it. To
+adopt it:
 
 1. Copy it into `salt.css` / `salt.js`, renaming `salt-pilot-` to `salt-`.
    Follow every rule above: scoped to `.salt-` classes, loads once,
    keyboard and screen-reader ready, phones and the Canvas app.
 2. Add it to the showcase and the README.
 3. In the pull request, link the `dtc-programs` pull request and Jodie's
-   approval, and list the programs that used it. Those programs then remove
+   accessibility review of the proposal, and list the programs that used it. Those programs then remove
    their copy from `program.css` / `program.js`, so it doesn't load twice.
