@@ -7,14 +7,17 @@ course within about 10 minutes, so work carefully and keep changes small.
 
 Program pages and their profiles live in a separate
 repository, `DTC-EdEx/dtc-programs`. Its `CLAUDE.md` describes the team, the
-programs, and who designs each one. **Since December 8, 2026, designers may
-write CSS and JavaScript for their own programs' sub-accounts** (in
-`dtc-programs`). Since December 9, 2026, each designer checks their own
-pages and code for accessibility and phones, and another designer approves
-every program code change; Jodie Ward is the accessibility expert they ask.
-Everyone has a free-range Development sub-account. **This repository is still changed
-only by Trae and Wes.** Program code that other programs could use may be
-proposed for SALT ("Program code proposed for SALT" below).
+programs, and who designs each one.
+
+**HTML-only phase (Wes's decision, December 11, 2026).** For the next few
+months, designers build **HTML only** for their programs: pages made from
+the approved components in `examples/salt-component-showcase.html` (plus
+Heather's home page and Wes's Student Lounge), pasted into Canvas. No CSS
+or JavaScript goes into a program sub-account. Designers have **read**
+access here, so their Claude sessions can read the showcase and README;
+they never change this repository. Their only code space is their own
+free-range Development folder and Development sub-account in
+`dtc-programs`. **This repository is changed only by Trae and Wes.**
 
 ## Who approves
 
@@ -77,7 +80,8 @@ proposed for SALT ("Program code proposed for SALT" below).
 - **Primary colors come from Heather Andicochea.** A program's **accent** is
   `secondary` and is optional. Until a designer asks, leave `secondary` out so
   accents use the primary color.
-- **Accent colors are requested by designers in Microsoft Teams**, with the
+- **Accent colors are requested by designers in Microsoft Teams** (to Wes or
+  Trae), with the
   program, the color, and the lead instructor's OK. When Trae or Wes add one,
   add it as `secondary`, run the build, and paste the contrast report into
   the pull request. If it fails contrast, say so plainly and suggest the
@@ -139,19 +143,23 @@ into a session, it should include:
 Put the Canvas link and description in the pull request ("Request" section
 of the template). If something is missing, say what before changing code.
 
-## Program code proposed for SALT
+## Coming later: new components from designers (not in effect yet)
 
-A designer may check **"Propose for SALT"** on a `dtc-programs` pull request
-for their program's `program.css` / `program.js`. **Jodie reviews every
-proposal for accessibility** before it is adopted, because SALT runs on
-every page at the college (program code itself only needs another
-designer's approval). Then Trae or Wes decide whether to adopt it. To
-adopt it:
+In a few months the team **might** let designers add new components with the
+SALT look and feel to their programs. Nothing here applies until Trae or Wes
+update these files. The plan:
 
-1. Copy it into `salt.css` / `salt.js`, renaming `salt-pilot-` to `salt-`.
-   Follow every rule above: scoped to `.salt-` classes, loads once,
-   keyboard and screen-reader ready, phones and the Canvas app.
-2. Add it to the showcase and the README.
-3. In the pull request, link the `dtc-programs` pull request and Jodie's
-   accessibility review of the proposal, and list the programs that used it. Those programs then remove
-   their copy from `program.css` / `program.js`, so it doesn't load twice.
+1. A designer builds and tests the component in their Development
+   sub-account (accessibility and phones).
+2. Their **approval buddy** (another designer) checks that it looks and
+   feels like SALT, is accessible, works on phones, and is intuitive to use.
+3. **Claude Code checks it against this repository** so it doesn't clash
+   with any SALT class, `data-` attribute, or script.
+4. It's merged into that program's folder in `dtc-programs`, with Jodie's
+   approval and Trae's or Wes's.
+5. If the team agrees other programs could use it, **Wes or Trae** adopt it
+   here: rename `salt-pilot-` to `salt-`, follow every rule above (scoped to
+   `.salt-` classes, loads once, keyboard and screen-reader ready, phones
+   and the Canvas app), add it to the showcase and README, and link the
+   approvals in the pull request. Programs that had a copy then remove it,
+   so it doesn't load twice.
