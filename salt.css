@@ -10710,6 +10710,18 @@ dialog.salt-card-dialog::backdrop {
 }
 
 /* The dot: a 24px target with a 14px dot inside. */
+.salt-page .salt-hotspot.salt-hotspot-ready,
+.salt-page .salt-hotspot.salt-hotspot-ready:hover,
+.salt-page .salt-hotspot.salt-hotspot-ready:focus {
+    /* Nothing about the dot's box changes on hover or focus, so the
+       words around it never move. Only the dot inside it animates. */
+    padding: 0 !important;
+    border: 0 !important;
+    background: none !important;
+    line-height: 0 !important;
+    contain: layout;
+}
+
 .salt-page .salt-hotspot.salt-hotspot-ready {
     display: inline-flex;
     align-items: center;
@@ -10740,12 +10752,12 @@ dialog.salt-card-dialog::backdrop {
 /* Hover or keyboard focus: the dot breathes. */
 @keyframes salt-hotspot-breathe {
     0%, 100% { transform: scale(1); }
-    50% { transform: scale(1.4); }
+    50% { transform: scale(1.25); }
 }
 
 .salt-page .salt-hotspot:hover .salt-hotspot-dot,
 .salt-page .salt-hotspot:focus-visible .salt-hotspot-dot {
-    animation: salt-hotspot-breathe 1.6s ease-in-out infinite;
+    animation: salt-hotspot-breathe 3.6s ease-in-out infinite;
 }
 
 .salt-page .salt-hotspot:focus-visible {
@@ -10785,9 +10797,9 @@ dialog.salt-card-dialog::backdrop {
 }
 
 /* The pop-up. */
-.salt-page .salt-hotspot-pop {
+.salt-hotspot-pop {
     position: fixed;
-    z-index: 1000;
+    z-index: 2147483000;
     box-sizing: border-box;
     width: min(340px, calc(100vw - 24px));
     max-height: min(70vh, 540px);
@@ -10807,24 +10819,24 @@ dialog.salt-card-dialog::backdrop {
     white-space: normal;
 }
 
-.salt-page .salt-hotspot-pop[hidden] {
+.salt-hotspot-pop[hidden] {
     display: none !important;
 }
 
 /* Phones and touch screens: a panel along the bottom of the screen. */
-.salt-page .salt-hotspot-pop.salt-hotspot-sheet {
+.salt-hotspot-pop.salt-hotspot-sheet {
     max-height: 65vh;
     box-shadow: 0 -6px 30px rgba(0, 0, 0, 0.28);
 }
 
-.salt-page .salt-hotspot-head {
+.salt-hotspot-pop .salt-hotspot-head {
     display: flex;
     align-items: flex-start;
     gap: 10px;
     margin-bottom: 6px;
 }
 
-.salt-page .salt-hotspot-title {
+.salt-hotspot-pop .salt-hotspot-title {
     flex: 1;
     margin: 4px 0 0 !important;
     color: var(--salt-secondary-dark) !important;
@@ -10833,7 +10845,7 @@ dialog.salt-card-dialog::backdrop {
     line-height: 1.35 !important;
 }
 
-.salt-page .salt-hotspot-close {
+.salt-hotspot-pop .salt-hotspot-close {
     flex: none;
     width: 32px;
     height: 32px;
@@ -10848,35 +10860,43 @@ dialog.salt-card-dialog::backdrop {
     cursor: pointer;
 }
 
-.salt-page .salt-hotspot-close:hover {
+.salt-hotspot-pop .salt-hotspot-close:hover {
     background: var(--salt-secondary-paler);
 }
 
-.salt-page .salt-hotspot-close:focus-visible,
-.salt-page .salt-hotspot-gif-toggle:focus-visible,
-.salt-page .salt-hotspot-pop a:focus-visible {
+.salt-hotspot-pop .salt-hotspot-close:focus-visible,
+.salt-hotspot-pop .salt-hotspot-gif-toggle:focus-visible,
+.salt-hotspot-pop a:focus-visible {
     outline: 3px solid var(--salt-primary);
     outline-offset: 2px;
 }
 
-.salt-page .salt-hotspot-pop [hidden] {
+.salt-hotspot-pop [hidden] {
     display: none !important;
 }
 
-.salt-page .salt-hotspot-body > :first-child {
+.salt-hotspot-pop .salt-hotspot-body > :first-child {
     margin-top: 0;
 }
 
-.salt-page .salt-hotspot-body > :last-child {
+.salt-hotspot-pop .salt-hotspot-body > :last-child {
     margin-bottom: 0;
 }
 
-.salt-page .salt-hotspot-body p {
+.salt-hotspot-pop .salt-hotspot-body p {
     margin: 0 0 10px;
+    color: var(--salt-text);
+    font-size: 1rem;
+    line-height: 1.5;
 }
 
-.salt-page .salt-hotspot-body img,
-.salt-page .salt-hotspot-body canvas {
+.salt-hotspot-pop .salt-hotspot-body a:not(.salt-hotspot-video) {
+    color: var(--salt-primary);
+    text-decoration: underline;
+}
+
+.salt-hotspot-pop .salt-hotspot-body img,
+.salt-hotspot-pop .salt-hotspot-body canvas {
     display: block;
     max-width: 100%;
     height: auto;
@@ -10887,17 +10907,17 @@ dialog.salt-card-dialog::backdrop {
 }
 
 /* GIF with Pause/Play. */
-.salt-page .salt-hotspot-gif {
+.salt-hotspot-pop .salt-hotspot-gif {
     display: block;
     margin: 6px 0 10px;
 }
 
-.salt-page .salt-hotspot-gif img,
-.salt-page .salt-hotspot-gif canvas {
+.salt-hotspot-pop .salt-hotspot-gif img,
+.salt-hotspot-pop .salt-hotspot-gif canvas {
     margin-bottom: 8px;
 }
 
-.salt-page .salt-hotspot-gif-toggle {
+.salt-hotspot-pop .salt-hotspot-gif-toggle {
     display: block;
     min-height: 36px;
     margin: 0 auto;
@@ -10911,19 +10931,19 @@ dialog.salt-card-dialog::backdrop {
     cursor: pointer;
 }
 
-.salt-page .salt-hotspot-gif-toggle:hover {
+.salt-hotspot-pop .salt-hotspot-gif-toggle:hover {
     background: var(--salt-secondary-paler);
 }
 
 /* YouTube thumbnail card. */
-.salt-page a.salt-hotspot-video {
+.salt-hotspot-pop a.salt-hotspot-video {
     display: block;
     margin: 6px 0 4px;
     color: var(--salt-text) !important;
     text-decoration: none !important;
 }
 
-.salt-page .salt-hotspot-video-frame {
+.salt-hotspot-pop .salt-hotspot-video-frame {
     position: relative;
     display: block;
     aspect-ratio: 16 / 9;
@@ -10932,7 +10952,7 @@ dialog.salt-card-dialog::backdrop {
     background: var(--salt-secondary-dark);
 }
 
-.salt-page .salt-hotspot-video-frame img {
+.salt-hotspot-pop .salt-hotspot-video-frame img {
     width: 100%;
     height: 100%;
     max-height: none;
@@ -10941,7 +10961,7 @@ dialog.salt-card-dialog::backdrop {
     object-fit: cover;
 }
 
-.salt-page .salt-hotspot-video-play {
+.salt-hotspot-pop .salt-hotspot-video-play {
     position: absolute;
     top: 50%;
     left: 50%;
@@ -10953,7 +10973,7 @@ dialog.salt-card-dialog::backdrop {
     transition: background 0.2s ease;
 }
 
-.salt-page .salt-hotspot-video-play::after {
+.salt-hotspot-pop .salt-hotspot-video-play::after {
     content: "";
     position: absolute;
     top: 50%;
@@ -10964,11 +10984,11 @@ dialog.salt-card-dialog::backdrop {
     transform: translate(-50%, -50%);
 }
 
-.salt-page a.salt-hotspot-video:hover .salt-hotspot-video-play {
+.salt-hotspot-pop a.salt-hotspot-video:hover .salt-hotspot-video-play {
     background: #c4302b;
 }
 
-.salt-page .salt-hotspot-video-title {
+.salt-hotspot-pop .salt-hotspot-video-title {
     display: block;
     margin-top: 8px;
     font-weight: 700;
