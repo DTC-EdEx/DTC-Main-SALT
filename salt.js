@@ -3344,6 +3344,23 @@
         return s;
     }
 
+    var TABBABLE = "a[href], button:not([disabled]), input:not([disabled]), select, textarea, [tabindex]:not([tabindex='-1'])";
+
+    function tabbables(root) {
+        return Array.prototype.filter.call(root.querySelectorAll(TABBABLE), function (el) {
+            return !el.closest("[hidden]") && (el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+        });
+    }
+
+    // The next thing Tab would reach after the dot, skipping pop-ups.
+    function nextAfter(spot) {
+        var all = tabbables(document).filter(function (el) {
+            return !el.closest(".salt-hotspot-pop");
+        });
+        var i = all.indexOf(spot);
+        return i >= 0 ? all[i + 1] : null;
+    }
+
     function youTubeId(url) {
         var m = String(url || "").match(
             /(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?(?:[^#]*&)?v=|embed\/|shorts\/|live\/))([\w-]{11})/
@@ -3490,7 +3507,10 @@
 
     function open(spot, pinned) {
         clearTimeout(hideTimer);
-        if (current && current !== spot) close(current, false);
+        // Only one pop-up open on the page at a time.
+        document.querySelectorAll(".salt-hotspot-pop:not([hidden])").forEach(function (other) {
+            if (other._saltSpot && other._saltSpot !== spot) close(other._saltSpot, false);
+        });
         var pop = spot._saltPop;
         pop.hidden = false;
         spot.setAttribute("aria-expanded", "true");
@@ -3584,8 +3604,20 @@
         content.hidden = true;
         content.classList.add("salt-hotspot-content-moved");
 
-        spot.insertAdjacentElement("afterend", pop);
+        // The pop-up lives at the top level of the page, so it sits above
+        // everything and never changes the paragraph's layout. It carries
+        // the program's color class with it.
+        var program = spot.closest("[class*='salt-program-']");
+        if (program) {
+            program.classList.forEach(function (c) {
+                if (c.indexOf("salt-program-") === 0) pop.classList.add(c);
+            });
+        }
+        // Use the page's font, since the pop-up is outside the page wrapper.
+        pop.style.fontFamily = getComputedStyle(spot.closest(".salt-page") || spot).fontFamily;
+        document.body.appendChild(pop);
         spot._saltPop = pop;
+        pop._saltSpot = spot;
         prepareContent(body);
 
         spot.addEventListener("click", function (event) {
@@ -3598,6 +3630,28 @@
                 event.preventDefault();
                 event.stopPropagation();
                 toggle(spot);
+                if (spot.classList.contains("salt-hotspot-pinned")) {
+                    var first = tabbables(pop)[0];
+                    if (first) first.focus({ preventScroll: true });
+                }
+            }
+        });
+        // Tab order: the pop-up behaves as if it came right after the dot.
+        pop.addEventListener("keydown", function (event) {
+            if (event.key !== "Tab") return;
+            var items = tabbables(pop);
+            if (!items.length) return;
+            var first = items[0];
+            var last = items[items.length - 1];
+            if (event.shiftKey && document.activeElement === first) {
+                event.preventDefault();
+                spot.focus({ preventScroll: true });
+            } else if (!event.shiftKey && document.activeElement === last) {
+                event.preventDefault();
+                var next = nextAfter(spot);
+                close(spot, false);
+                if (next) next.focus();
+                else spot.focus();
             }
         });
         spot.addEventListener("mouseenter", function () {
