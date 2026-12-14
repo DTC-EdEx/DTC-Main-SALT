@@ -8352,6 +8352,11 @@ dialog.salt-card-dialog::backdrop {
     border: 1px solid var(--salt-gray);
     border-radius: 10px;
     background: var(--salt-white);
+    /* Canvas's editor saves tables with style="border-collapse: collapse",
+       which ignores border-radius and leaves square outer corners under
+       the rounded header. !important beats that inline style. */
+    border-collapse: separate !important;
+    border-spacing: 0 !important;
 }
 
 .salt-page table.salt-table > caption {
