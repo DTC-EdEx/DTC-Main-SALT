@@ -114,6 +114,11 @@ free-range Development folder and Development sub-account in
 7. Run `node --check` on any JavaScript you change.
 8. When a component is added or changed, update
    `examples/salt-component-showcase.html` and the README.
+9. **Text never spills out of a component.** A component with a fixed
+   height must have its text boxes in the `BOXES` list of "SALT TEXT FIT" in
+   `salt.js` (shrink to a 10 pt floor, then scroll, with a review note for
+   teachers and designers). Add its word guidance to the README's "Text that
+   doesn't fit" table.
 
 ## Home page and Student Lounge examples
 

@@ -3030,6 +3030,8 @@
     var scheduled = false;
 
     function fitCard(card) {
+        // Replaced by the shared SALT text fit below (all faces, 10 pt floor).
+        return;
         var copy = card.querySelector(".salt-flip-back > .salt-flip-copy");
 
         if (!copy || !copy.clientHeight) return;
@@ -3116,6 +3118,185 @@
         document.addEventListener("DOMContentLoaded", start, {
             once: true
         });
+    } else {
+        start();
+    }
+})();
+
+/* =========================================================
+   SALT TEXT FIT
+   Fixed-size boxes (flip card faces, the image game's scenario
+   window) shrink their text until it fits, never below 10 pt.
+   If it still doesn't fit at 10 pt, the box scrolls instead of
+   spilling out, and teachers and designers (never students) see
+   an orange outline and a note at the top of the page, so they
+   can shorten the text during review.
+   ========================================================= */
+(function () {
+    "use strict";
+
+    if (window.SALTTextFitLoaded) return;
+    window.SALTTextFitLoaded = true;
+
+    var BOXES = [
+        ".salt-page .salt-flip .salt-flip-front > .salt-flip-copy",
+        ".salt-page .salt-flip .salt-flip-back > .salt-flip-copy",
+        ".salt-page .salt-id-picture.salt-id-has-scenario > .salt-id-visual"
+    ].join(", ");
+    var FLOOR = 40 / 3; // 10 pt in CSS pixels
+    var STEP = 0.04;
+    var bases = new WeakMap();
+    var scheduled = false;
+
+    function isReviewer() {
+        var roles = (window.ENV && window.ENV.current_user_roles) || [];
+        return ["teacher", "admin", "root_admin", "designer", "ta"].some(function (role) {
+            return roles.indexOf(role) !== -1;
+        });
+    }
+
+    // Elements in the box that hold their own text.
+    function textElements(box) {
+        var list = [box];
+        box.querySelectorAll("*").forEach(function (el) {
+            if (el.matches("img, svg, picture, video, iframe, br")) return;
+            for (var n = el.firstChild; n; n = n.nextSibling) {
+                if (n.nodeType === 3 && n.nodeValue.trim()) {
+                    list.push(el);
+                    return;
+                }
+            }
+        });
+        return list;
+    }
+
+    function overflowing(box) {
+        return box.scrollHeight > box.clientHeight + 1 || box.scrollWidth > box.clientWidth + 1;
+    }
+
+    function fitBox(box) {
+        if (!box.clientHeight || !box.clientWidth) return; // hidden: fitted when shown
+        var els = textElements(box);
+
+        // Start from the stylesheet sizes.
+        els.forEach(function (el) {
+            el.style.removeProperty("font-size");
+        });
+        box.classList.remove("salt-fit-overflow");
+        var sizes = els.map(function (el) {
+            return parseFloat(getComputedStyle(el).fontSize) || 16;
+        });
+        bases.set(box, sizes);
+
+        var scale = 1;
+        while (overflowing(box)) {
+            scale -= STEP;
+            var shrinking = false;
+            els.forEach(function (el, i) {
+                if (sizes[i] <= FLOOR) return; // already small: leave as is
+                var size = Math.max(FLOOR, sizes[i] * scale);
+                if (size > FLOOR) shrinking = true;
+                el.style.setProperty("font-size", size + "px", "important");
+            });
+            if (!shrinking) break;
+        }
+
+        // Text is at its smallest: let pictures give up some room too.
+        var imgs = box.querySelectorAll("img");
+        imgs.forEach(function (img) {
+            img.style.removeProperty("max-height");
+        });
+        if (imgs.length && overflowing(box)) {
+            var start = imgs[0].getBoundingClientRect().height;
+            for (var h = start - 10; h >= 60 && overflowing(box); h -= 10) {
+                imgs.forEach(function (img) {
+                    img.style.setProperty("max-height", h + "px", "important");
+                });
+            }
+        }
+
+        var tooLong = overflowing(box);
+        box.classList.toggle("salt-fit-overflow", tooLong);
+        box.scrollTop = 0;
+    }
+
+    function noteForReviewers() {
+        if (!isReviewer()) return;
+        document.querySelectorAll(".salt-page").forEach(function (page) {
+            var count = page.querySelectorAll(".salt-fit-overflow").length;
+            var note = page.querySelector(":scope > .salt-fit-note");
+            if (!count) {
+                if (note) note.remove();
+                return;
+            }
+            if (!note) {
+                note = document.createElement("div");
+                note.className = "salt-fit-note";
+                note.setAttribute("role", "note");
+                page.insertBefore(note, page.firstChild);
+            }
+            note.textContent =
+                "Review note (teachers and designers only): " +
+                count +
+                (count === 1 ? " text box has" : " text boxes have") +
+                " more text than fits, even at the smallest size (10 pt). " +
+                "Students can scroll inside it, but shortening the text will look better. " +
+                "It's outlined in orange. Check it on a phone, too.";
+        });
+    }
+
+    function fitAll() {
+        scheduled = false;
+        document.querySelectorAll(BOXES).forEach(fitBox);
+        if (isReviewer()) document.documentElement.classList.add("salt-fit-reviewer");
+        noteForReviewers();
+    }
+
+    function schedule() {
+        if (scheduled) return;
+        scheduled = true;
+        requestAnimationFrame(fitAll);
+    }
+
+    var watched = new WeakSet();
+    var resizeObserver = typeof ResizeObserver === "function" ? new ResizeObserver(schedule) : null;
+
+    function watch() {
+        if (!resizeObserver) return;
+        document.querySelectorAll(BOXES).forEach(function (box) {
+            if (watched.has(box)) return;
+            watched.add(box);
+            resizeObserver.observe(box);
+        });
+    }
+
+    function start() {
+        watch();
+        schedule();
+        window.addEventListener("resize", schedule);
+        if (document.fonts) document.fonts.ready.then(schedule);
+        // Pictures change the space left for text once they load.
+        document.addEventListener(
+            "load",
+            function (event) {
+                if (event.target && event.target.tagName === "IMG") schedule();
+            },
+            true
+        );
+        new MutationObserver(function (records) {
+            if (
+                records.some(function (record) {
+                    return record.addedNodes.length > 0;
+                })
+            ) {
+                watch();
+                schedule();
+            }
+        }).observe(document.body, { childList: true, subtree: true });
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", start, { once: true });
     } else {
         start();
     }

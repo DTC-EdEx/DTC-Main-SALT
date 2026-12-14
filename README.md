@@ -181,6 +181,29 @@ Each card has a **front** (`.salt-flip-front`) and a **back** (`.salt-flip-back`
 
 **Making many picture cards at once:** upload the pictures to the course's **Files**, then give Claude a list of each card's front text, picture link (or file name and link), and definition. Claude builds the `src` from each link and writes the cards.
 
+## Text that doesn't fit
+
+Most SALT components grow to fit their text. A few have a fixed size: **flip card faces** and the **image game's scenario-and-picture window**. In those, SALT fits the text automatically:
+
+1. **Shrink to fit.** Text gets smaller until it fits, but never below **10 pt**.
+2. **Pictures give way.** If the text is already at 10 pt, a picture on the card shrinks (down to 60 pixels tall).
+3. **Scroll, never spill.** If it still doesn't fit, the box scrolls inside itself. The layout never breaks.
+4. **Review note.** When step 3 happens, teachers and designers (never students) see an orange dashed outline around the box and a note at the top of the page. Students never see either.
+
+The phone is the tightest fit, so these word counts are for phones. Up to the first number, text stays full size. Past the second, it starts to scroll.
+
+| Component | Full size up to | Scrolls after |
+| --- | --- | --- |
+| Flip card back, grid | about 30 words | about 40 words |
+| Flip card back, grid, with a picture | about 25 words | about 35 words |
+| Flip card back, carousel | about 60 words | about 100 words |
+| Flip card back, carousel, with a picture | about 30 words | about 80 words |
+| Flip card front (any) | title of about 8 words, hint of about 15 words | |
+
+Computers have more room (a carousel back holds about 110 words at full size), but write for the phone.
+
+**Combining components** (for example, flip cards inside tabs) squeezes them into a narrower space. Always check those pages on a phone.
+
 ## Image / Scenario Game layouts
 
 Each item in a `.salt-id-game` picks its layout from what you put in it, so a designer only changes the HTML. Items in one game can mix layouts. Every item still needs `data-term`, `data-wrong-one`, `data-wrong-two`, and a `.salt-id-explanation`, and a game needs 5–40 items.
