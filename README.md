@@ -181,6 +181,44 @@ Each card has a **front** (`.salt-flip-front`) and a **back** (`.salt-flip-back`
 
 **Making many picture cards at once:** upload the pictures to the course's **Files**, then give Claude a list of each card's front text, picture link (or file name and link), and definition. Claude builds the `src` from each link and writes the cards.
 
+## Hotspot dots (pop-up notes in text)
+
+A small dot inside a sentence that opens a pop-up note. The note can hold text, a picture, a GIF, a link, or a YouTube video thumbnail, in any mix.
+
+**Two parts, matched by a name** (`data-salt-hotspot`):
+
+```html
+<p>... five connected activities.<span class="salt-hotspot" data-salt-hotspot="addie-cycle">Animation: the ADDIE cycle</span> For example, ...</p>
+
+<div class="salt-hotspot-notes">
+    <div class="salt-hotspot-content" data-salt-hotspot="addie-cycle" data-title="The ADDIE cycle">
+        <img src="https://.../addie-cycle.gif" alt="What the animation shows." data-salt-gif="true" />
+        <p>Each stage feeds the next.</p>
+    </div>
+</div>
+```
+
+- **The dot** is a `<span class="salt-hotspot">`. Its text is what screen readers announce ("Animation: the ADDIE cycle"), so write it as a short label; it isn't shown. Each dot's `data-salt-hotspot` name must be unique on the page.
+- **The note** is a `<div class="salt-hotspot-content">` with the same name, usually in one `salt-hotspot-notes` block after the paragraphs. `data-title` is the pop-up's heading (optional).
+- **Text:** `<p>` paragraphs.
+- **Picture:** an `<img>` with alt text. It shrinks to fit (up to 240px tall).
+- **GIF:** an `<img>` with `data-salt-gif="true"` (Canvas file links don't end in `.gif`, so SALT needs the attribute). SALT adds a **Pause / Play** button, which WCAG requires for motion longer than 5 seconds. People who've asked their device for less motion see it paused at first.
+- **Link:** an `<a href>`. It opens in a new tab.
+- **YouTube:** an `<a href>` to a YouTube video. It becomes a thumbnail with a play button and opens YouTube in a new tab. The link text becomes the caption.
+
+**How it works for students**
+
+| | Mouse | Keyboard | Phone or touch screen |
+| --- | --- | --- | --- |
+| Find it | The dot "breathes" when the pointer is over it | Tab; the dot breathes and gets a focus outline | Tap it |
+| Peek | Hover shows the pop-up; it closes when the pointer leaves | | |
+| Keep it open | Click: a ring appears around the dot | Enter or Space; Tab moves into the pop-up | Tap: it opens as a panel at the bottom of the screen |
+| Close | Click the dot again, the ✕, or anywhere else; or Esc | Esc or the ✕ (focus goes back to the dot) | The ✕ or tap elsewhere |
+
+Only one pop-up is open at a time. With reduced motion, the dot grows instead of breathing. Without JavaScript, the note shows as a callout where it was written.
+
+**Avoid** dots inside flip cards, tabs labels, or other buttons (one click can't do two things), and more than a few dots per paragraph.
+
 ## Text that doesn't fit
 
 Most SALT components grow to fit their text. A few have a fixed size: **flip card faces** and the **image game's scenario-and-picture window**. In those, SALT fits the text automatically:

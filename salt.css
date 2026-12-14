@@ -10685,6 +10685,296 @@ dialog.salt-card-dialog::backdrop {
     line-height: 1.5;
 }
 
+/* =========================================================
+   HOTSPOT DOTS (.salt-hotspot) — see salt.js
+   ========================================================= */
+
+/* Before SALT sets it up (or if JavaScript doesn't run), the label
+   shows as small text and the note shows where it was written. */
+.salt-page .salt-hotspot:not(.salt-hotspot-ready) {
+    color: var(--salt-text-muted);
+    font-size: 0.85em;
+    font-style: italic;
+}
+
+.salt-page .salt-hotspot-content:not(.salt-hotspot-content-moved) {
+    margin: 12px 0;
+    padding: 12px 16px;
+    border-left: 4px solid var(--salt-secondary);
+    border-radius: 6px;
+    background: var(--salt-secondary-paler);
+}
+
+.salt-page .salt-hotspot-content[hidden] {
+    display: none !important;
+}
+
+/* The dot: a 24px target with a 14px dot inside. */
+.salt-page .salt-hotspot.salt-hotspot-ready {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    margin: 0 2px;
+    vertical-align: middle;
+    border-radius: 50%;
+    cursor: pointer;
+    outline: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.salt-page .salt-hotspot-dot {
+    display: block;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--salt-secondary);
+    box-shadow:
+        0 0 0 2px var(--salt-white),
+        0 0 0 3px var(--salt-secondary),
+        0 1px 5px rgba(0, 0, 0, 0.3);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Hover or keyboard focus: the dot breathes. */
+@keyframes salt-hotspot-breathe {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.4); }
+}
+
+.salt-page .salt-hotspot:hover .salt-hotspot-dot,
+.salt-page .salt-hotspot:focus-visible .salt-hotspot-dot {
+    animation: salt-hotspot-breathe 1.6s ease-in-out infinite;
+}
+
+.salt-page .salt-hotspot:focus-visible {
+    outline: 3px solid var(--salt-primary);
+    outline-offset: 2px;
+}
+
+/* Pinned (clicked): a ring around the dot. */
+.salt-page .salt-hotspot.salt-hotspot-pinned .salt-hotspot-dot {
+    animation: none;
+    transform: scale(1.15);
+    box-shadow:
+        0 0 0 2px var(--salt-white),
+        0 0 0 3px var(--salt-secondary),
+        0 0 0 6px var(--salt-white),
+        0 0 0 8px var(--salt-secondary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .salt-page .salt-hotspot:hover .salt-hotspot-dot,
+    .salt-page .salt-hotspot:focus-visible .salt-hotspot-dot {
+        animation: none;
+        transform: scale(1.3);
+    }
+}
+
+@media (forced-colors: active) {
+    .salt-page .salt-hotspot-dot {
+        background: Highlight;
+        box-shadow: none;
+        border: 2px solid CanvasText;
+    }
+    .salt-page .salt-hotspot.salt-hotspot-pinned .salt-hotspot-dot {
+        outline: 2px solid Highlight;
+        outline-offset: 3px;
+    }
+}
+
+/* The pop-up. */
+.salt-page .salt-hotspot-pop {
+    position: fixed;
+    z-index: 1000;
+    box-sizing: border-box;
+    width: min(340px, calc(100vw - 24px));
+    max-height: min(70vh, 540px);
+    overflow-y: auto;
+    padding: 12px 16px 16px;
+    border: 1px solid var(--salt-gray);
+    border-top: 5px solid var(--salt-secondary);
+    border-radius: 12px;
+    background: var(--salt-white);
+    color: var(--salt-text);
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.22);
+    font-size: 1rem;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 1.5;
+    text-align: left;
+    white-space: normal;
+}
+
+.salt-page .salt-hotspot-pop[hidden] {
+    display: none !important;
+}
+
+/* Phones and touch screens: a panel along the bottom of the screen. */
+.salt-page .salt-hotspot-pop.salt-hotspot-sheet {
+    max-height: 65vh;
+    box-shadow: 0 -6px 30px rgba(0, 0, 0, 0.28);
+}
+
+.salt-page .salt-hotspot-head {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 6px;
+}
+
+.salt-page .salt-hotspot-title {
+    flex: 1;
+    margin: 4px 0 0 !important;
+    color: var(--salt-secondary-dark) !important;
+    font-size: 1rem !important;
+    font-weight: 800 !important;
+    line-height: 1.35 !important;
+}
+
+.salt-page .salt-hotspot-close {
+    flex: none;
+    width: 32px;
+    height: 32px;
+    margin-left: auto;
+    padding: 0;
+    border: 1px solid var(--salt-gray);
+    border-radius: 50%;
+    background: var(--salt-white);
+    color: var(--salt-text);
+    font-size: 0.95rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.salt-page .salt-hotspot-close:hover {
+    background: var(--salt-secondary-paler);
+}
+
+.salt-page .salt-hotspot-close:focus-visible,
+.salt-page .salt-hotspot-gif-toggle:focus-visible,
+.salt-page .salt-hotspot-pop a:focus-visible {
+    outline: 3px solid var(--salt-primary);
+    outline-offset: 2px;
+}
+
+.salt-page .salt-hotspot-pop [hidden] {
+    display: none !important;
+}
+
+.salt-page .salt-hotspot-body > :first-child {
+    margin-top: 0;
+}
+
+.salt-page .salt-hotspot-body > :last-child {
+    margin-bottom: 0;
+}
+
+.salt-page .salt-hotspot-body p {
+    margin: 0 0 10px;
+}
+
+.salt-page .salt-hotspot-body img,
+.salt-page .salt-hotspot-body canvas {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    max-height: 240px;
+    margin: 6px auto 10px;
+    border-radius: 8px;
+    object-fit: contain;
+}
+
+/* GIF with Pause/Play. */
+.salt-page .salt-hotspot-gif {
+    display: block;
+    margin: 6px 0 10px;
+}
+
+.salt-page .salt-hotspot-gif img,
+.salt-page .salt-hotspot-gif canvas {
+    margin-bottom: 8px;
+}
+
+.salt-page .salt-hotspot-gif-toggle {
+    display: block;
+    min-height: 36px;
+    margin: 0 auto;
+    padding: 6px 14px;
+    border: 2px solid var(--salt-secondary);
+    border-radius: 999px;
+    background: var(--salt-white);
+    color: var(--salt-secondary-dark);
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.salt-page .salt-hotspot-gif-toggle:hover {
+    background: var(--salt-secondary-paler);
+}
+
+/* YouTube thumbnail card. */
+.salt-page a.salt-hotspot-video {
+    display: block;
+    margin: 6px 0 4px;
+    color: var(--salt-text) !important;
+    text-decoration: none !important;
+}
+
+.salt-page .salt-hotspot-video-frame {
+    position: relative;
+    display: block;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: 8px;
+    background: var(--salt-secondary-dark);
+}
+
+.salt-page .salt-hotspot-video-frame img {
+    width: 100%;
+    height: 100%;
+    max-height: none;
+    margin: 0;
+    border-radius: 0;
+    object-fit: cover;
+}
+
+.salt-page .salt-hotspot-video-play {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 58px;
+    height: 40px;
+    border-radius: 12px;
+    background: rgba(0, 0, 0, 0.72);
+    transform: translate(-50%, -50%);
+    transition: background 0.2s ease;
+}
+
+.salt-page .salt-hotspot-video-play::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 54%;
+    border-style: solid;
+    border-width: 9px 0 9px 15px;
+    border-color: transparent transparent transparent #fff;
+    transform: translate(-50%, -50%);
+}
+
+.salt-page a.salt-hotspot-video:hover .salt-hotspot-video-play {
+    background: #c4302b;
+}
+
+.salt-page .salt-hotspot-video-title {
+    display: block;
+    margin-top: 8px;
+    font-weight: 700;
+    text-decoration: underline;
+}
+
 /* PROGRAM STYLES:START — generated by tools/build-program-colors.js. Do not edit by hand. */
 
 /* every page: tabs = folder */

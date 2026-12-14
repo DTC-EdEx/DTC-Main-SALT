@@ -3302,6 +3302,374 @@
     }
 })();
 
+/* =========================================================
+   HOTSPOT DOTS (.salt-hotspot)
+   A small dot in a paragraph that opens a pop-up note: text, an
+   image, a GIF (with Pause/Play), a link, or a YouTube thumbnail.
+   - Tab reaches the dot; Enter or Space opens it and keeps it open
+     (a ring shows it's pinned). Esc or the close button closes it.
+   - With a mouse, hovering shows the pop-up and it closes when the
+     pointer leaves (unless the dot was clicked).
+   - On phones and touch screens, a tap opens it as a panel at the
+     bottom of the screen.
+   Markup: <span class="salt-hotspot" data-salt-hotspot="key">Label</span>
+   in the text, and <div class="salt-hotspot-content"
+   data-salt-hotspot="key" data-title="Title">...</div> anywhere on
+   the page (usually right after the paragraphs).
+   ========================================================= */
+(function () {
+    "use strict";
+
+    if (window.SALTHotspotLoaded) return;
+    window.SALTHotspotLoaded = true;
+
+    var hoverQuery = window.matchMedia ? window.matchMedia("(hover: hover) and (pointer: fine)") : null;
+    var sheetQuery = window.matchMedia ? window.matchMedia("(max-width: 600px)") : null;
+    var motionQuery = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
+    var uid = 0;
+    var current = null; // the open hotspot
+    var hideTimer = null;
+
+    function canHover() {
+        return !!(hoverQuery && hoverQuery.matches);
+    }
+    function useSheet() {
+        return !canHover() || !!(sheetQuery && sheetQuery.matches);
+    }
+
+    function srOnly(text) {
+        var s = document.createElement("span");
+        s.className = "salt-sr-only";
+        s.textContent = text;
+        return s;
+    }
+
+    function youTubeId(url) {
+        var m = String(url || "").match(
+            /(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?(?:[^#]*&)?v=|embed\/|shorts\/|live\/))([\w-]{11})/
+        );
+        return m ? m[1] : null;
+    }
+
+    /* GIFs: a Pause/Play button. Pausing shows the current frame. */
+    function setupGif(img) {
+        if (img.dataset.saltGifReady) return;
+        img.dataset.saltGifReady = "true";
+
+        var wrap = document.createElement("span");
+        wrap.className = "salt-hotspot-gif";
+        img.parentNode.insertBefore(wrap, img);
+        wrap.appendChild(img);
+
+        var still = document.createElement("canvas");
+        still.className = "salt-hotspot-gif-still";
+        still.setAttribute("role", "img");
+        still.setAttribute("aria-label", (img.getAttribute("alt") || "") + " (paused)");
+        still.hidden = true;
+        wrap.appendChild(still);
+
+        var button = document.createElement("button");
+        button.type = "button";
+        button.className = "salt-hotspot-gif-toggle";
+        wrap.appendChild(button);
+
+        var paused = false;
+        function render() {
+            button.textContent = paused ? "▶ Play animation" : "❚❚ Pause animation";
+            button.setAttribute("aria-pressed", String(paused));
+        }
+        function drawStill() {
+            if (!img.naturalWidth) return false;
+            still.width = img.naturalWidth;
+            still.height = img.naturalHeight;
+            try {
+                still.getContext("2d").drawImage(img, 0, 0);
+            } catch (e) {
+                return false;
+            }
+            return true;
+        }
+        function setPaused(value) {
+            paused = value;
+            if (paused) {
+                if (!drawStill()) {
+                    img.addEventListener("load", function () {
+                        if (paused) setPaused(true);
+                    }, { once: true });
+                } else {
+                    still.hidden = false;
+                    img.hidden = true;
+                }
+            } else {
+                still.hidden = true;
+                img.hidden = false;
+            }
+            render();
+        }
+        button.addEventListener("click", function (event) {
+            event.stopPropagation();
+            setPaused(!paused);
+        });
+        // People who ask for less motion start with it paused.
+        setPaused(!!(motionQuery && motionQuery.matches));
+    }
+
+    /* YouTube links become a thumbnail card that opens YouTube. */
+    function setupVideo(link) {
+        var id = youTubeId(link.href);
+        if (!id || link.dataset.saltVideoReady) return;
+        link.dataset.saltVideoReady = "true";
+        var title = link.textContent.trim() || "Watch the video";
+        link.textContent = "";
+        link.classList.add("salt-hotspot-video");
+        var frame = document.createElement("span");
+        frame.className = "salt-hotspot-video-frame";
+        var thumb = document.createElement("img");
+        thumb.alt = "";
+        thumb.loading = "lazy";
+        thumb.src = "https://i.ytimg.com/vi/" + id + "/hqdefault.jpg";
+        thumb.addEventListener("error", function () {
+            frame.classList.add("salt-hotspot-video-nothumb");
+            thumb.remove();
+        });
+        var play = document.createElement("span");
+        play.className = "salt-hotspot-video-play";
+        play.setAttribute("aria-hidden", "true");
+        frame.appendChild(thumb);
+        frame.appendChild(play);
+        var caption = document.createElement("span");
+        caption.className = "salt-hotspot-video-title";
+        caption.textContent = title;
+        link.appendChild(frame);
+        link.appendChild(caption);
+    }
+
+    function prepareContent(body) {
+        body.querySelectorAll("a[href]").forEach(function (a) {
+            if (youTubeId(a.href)) setupVideo(a);
+            a.target = "_blank";
+            a.rel = "noopener";
+            if (!a.querySelector(".salt-sr-only")) a.appendChild(srOnly(" (opens in a new tab)"));
+        });
+        body.querySelectorAll("img").forEach(function (img) {
+            if (img.closest(".salt-hotspot-video")) return;
+            var src = img.getAttribute("src") || "";
+            if (img.hasAttribute("data-salt-gif") || /\.gif(\?|#|$)/i.test(src)) setupGif(img);
+        });
+    }
+
+    function position(spot) {
+        var pop = spot._saltPop;
+        if (!pop || pop.hidden) return;
+        var sheet = useSheet();
+        pop.classList.toggle("salt-hotspot-sheet", sheet);
+        var vw = document.documentElement.clientWidth;
+        var vh = window.innerHeight;
+        var left, top;
+        pop.style.width = sheet ? vw - 24 + "px" : "";
+        var w = pop.offsetWidth;
+        var h = pop.offsetHeight;
+        if (sheet) {
+            left = 12;
+            top = vh - h - 12;
+        } else {
+            var r = spot.getBoundingClientRect();
+            left = Math.min(Math.max(12, r.left + r.width / 2 - w / 2), vw - w - 12);
+            var below = r.bottom + 10;
+            top = below + h <= vh - 12 || r.top - h - 10 < 12 ? below : r.top - h - 10;
+            pop.classList.toggle("salt-hotspot-above", top < r.top);
+        }
+        // An animated section (transform) can shift "fixed" boxes; measure
+        // where the pop-up actually landed and correct for it.
+        pop.style.left = "0px";
+        pop.style.top = "0px";
+        var origin = pop.getBoundingClientRect();
+        pop.style.left = Math.round(left - origin.left) + "px";
+        pop.style.top = Math.round(top - origin.top) + "px";
+    }
+
+    function open(spot, pinned) {
+        clearTimeout(hideTimer);
+        if (current && current !== spot) close(current, false);
+        var pop = spot._saltPop;
+        pop.hidden = false;
+        spot.setAttribute("aria-expanded", "true");
+        spot.classList.toggle("salt-hotspot-pinned", !!pinned);
+        current = spot;
+        position(spot);
+        if (pinned && useSheet()) {
+            // On a phone, move focus into the panel so the close button is easy to reach.
+            var closer = pop.querySelector(".salt-hotspot-close");
+            if (closer && spot === document.activeElement) closer.focus({ preventScroll: true });
+        }
+    }
+
+    function close(spot, returnFocus) {
+        var pop = spot._saltPop;
+        if (!pop) return;
+        var hadFocus = pop.contains(document.activeElement);
+        pop.hidden = true;
+        spot.setAttribute("aria-expanded", "false");
+        spot.classList.remove("salt-hotspot-pinned");
+        if (current === spot) current = null;
+        if (returnFocus || hadFocus) spot.focus({ preventScroll: true });
+    }
+
+    function toggle(spot) {
+        if (spot.classList.contains("salt-hotspot-pinned")) close(spot, false);
+        else open(spot, true);
+    }
+
+    function laterHide(spot) {
+        clearTimeout(hideTimer);
+        hideTimer = setTimeout(function () {
+            if (!spot.classList.contains("salt-hotspot-pinned")) close(spot, false);
+        }, 250);
+    }
+
+    function build(spot) {
+        if (spot.dataset.saltHotspotReady) return;
+        var key = spot.getAttribute("data-salt-hotspot");
+        var scope = spot.closest(".salt-page") || document;
+        var content = null;
+        scope.querySelectorAll(".salt-hotspot-content").forEach(function (c) {
+            if (!content && c.getAttribute("data-salt-hotspot") === key) content = c;
+        });
+        if (!key || !content) return;
+        spot.dataset.saltHotspotReady = "true";
+
+        var title = content.getAttribute("data-title") || "";
+        var label = spot.textContent.trim() || title || "More information";
+        var id = "salt-hotspot-pop-" + ++uid;
+
+        spot.textContent = "";
+        var dot = document.createElement("span");
+        dot.className = "salt-hotspot-dot";
+        dot.setAttribute("aria-hidden", "true");
+        spot.appendChild(dot);
+        spot.setAttribute("role", "button");
+        spot.setAttribute("tabindex", "0");
+        spot.setAttribute("aria-label", label);
+        spot.setAttribute("aria-expanded", "false");
+        spot.setAttribute("aria-controls", id);
+        spot.classList.add("salt-hotspot-ready");
+
+        var pop = document.createElement("div");
+        pop.className = "salt-hotspot-pop";
+        pop.id = id;
+        pop.hidden = true;
+        pop.setAttribute("role", "dialog");
+        pop.setAttribute("aria-label", title || label);
+
+        var head = document.createElement("div");
+        head.className = "salt-hotspot-head";
+        if (title) {
+            var h = document.createElement("p");
+            h.className = "salt-hotspot-title";
+            h.textContent = title;
+            head.appendChild(h);
+        }
+        var closer = document.createElement("button");
+        closer.type = "button";
+        closer.className = "salt-hotspot-close";
+        closer.setAttribute("aria-label", "Close");
+        closer.textContent = "✕";
+        head.appendChild(closer);
+        pop.appendChild(head);
+
+        var body = document.createElement("div");
+        body.className = "salt-hotspot-body";
+        while (content.firstChild) body.appendChild(content.firstChild);
+        pop.appendChild(body);
+        content.hidden = true;
+        content.classList.add("salt-hotspot-content-moved");
+
+        spot.insertAdjacentElement("afterend", pop);
+        spot._saltPop = pop;
+        prepareContent(body);
+
+        spot.addEventListener("click", function (event) {
+            event.preventDefault();
+            event.stopPropagation();
+            toggle(spot);
+        });
+        spot.addEventListener("keydown", function (event) {
+            if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                event.stopPropagation();
+                toggle(spot);
+            }
+        });
+        spot.addEventListener("mouseenter", function () {
+            if (canHover() && !spot.classList.contains("salt-hotspot-pinned")) open(spot, false);
+            clearTimeout(hideTimer);
+        });
+        spot.addEventListener("mouseleave", function () {
+            if (canHover()) laterHide(spot);
+        });
+        pop.addEventListener("mouseenter", function () {
+            clearTimeout(hideTimer);
+        });
+        pop.addEventListener("mouseleave", function () {
+            if (canHover()) laterHide(spot);
+        });
+        pop.addEventListener("click", function (event) {
+            event.stopPropagation();
+        });
+        closer.addEventListener("click", function () {
+            close(spot, true);
+        });
+        pop.addEventListener("load", function () {
+            position(spot);
+        }, true);
+    }
+
+    function prepareAll() {
+        document.querySelectorAll(".salt-page .salt-hotspot").forEach(build);
+    }
+
+    function start() {
+        prepareAll();
+        document.addEventListener("keydown", function (event) {
+            if (event.key === "Escape" && current) {
+                var spot = current;
+                close(spot, true);
+            }
+        });
+        document.addEventListener("click", function (event) {
+            if (current && !current._saltPop.contains(event.target) && !current.contains(event.target)) {
+                close(current, false);
+            }
+        });
+        var ticking = false;
+        function reposition() {
+            if (ticking || !current) return;
+            ticking = true;
+            requestAnimationFrame(function () {
+                ticking = false;
+                if (current) position(current);
+            });
+        }
+        window.addEventListener("scroll", reposition, true);
+        window.addEventListener("resize", reposition);
+        new MutationObserver(function (records) {
+            if (
+                records.some(function (record) {
+                    return record.addedNodes.length > 0;
+                })
+            ) {
+                prepareAll();
+            }
+        }).observe(document.body, { childList: true, subtree: true });
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", start, { once: true });
+    } else {
+        start();
+    }
+})();
+
 /* SORTING GAME (.salt-sort) */
 (function () {
     "use strict";
