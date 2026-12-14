@@ -155,6 +155,32 @@ Accessibility is checked automatically against WCAG 2.2 AA (4.5:1 for text). If 
   - `data-salt-filter="Filter components"` on `.salt-table-container`: adds a filter box.
   - `data-title` on `.salt-checklist`: the checklist heading.
 
+## Flip cards
+
+Each card has a **front** (`.salt-flip-front`) and a **back** (`.salt-flip-back`), each with a `.salt-flip-copy` inside. Put cards in a `.salt-flip-carousel` to show one large card at a time, or in a plain `.salt-flip-grid` for a grid of smaller cards.
+
+- **Front:** the main text goes in `<span>`. A second line in `<small>` (a hint, a prompt, or a function) is **optional**. Leave it out and the main text sits centered on its own.
+- **Back:** a light tint of the program's accent color with an "Answer" label at the top. The definition goes in `<p>`.
+- **Pictures on the back:** put the picture in `<div class="salt-flip-image">` above the definition, or use the picture alone. Any size or shape of picture shrinks to fit the card without cropping. With a definition, the picture is up to 180 pixels tall in a carousel (110 in a grid). Picture only, it's up to 330 pixels (190 in a grid). When any card in a grid has a picture, every card in that grid gets taller so rows stay even. Every picture needs alt text, which screen readers read along with the answer.
+
+```html
+<div class="salt-flip" role="button" aria-pressed="false">
+    <div class="salt-flip-inner">
+        <div class="salt-flip-front">
+            <div class="salt-flip-copy"><span>Femur</span> <small>Optional hint or function</small></div>
+        </div>
+        <div class="salt-flip-back">
+            <div class="salt-flip-copy">
+                <div class="salt-flip-image"><img src="https://davistech.instructure.com/courses/COURSE-ID/files/FILE-ID/preview" alt="The femur highlighted in the upper leg." /></div>
+                <p>The longest, strongest bone in the body.</p>
+            </div>
+        </div>
+    </div>
+</div>
+```
+
+**Making many picture cards at once:** upload the pictures to the course's **Files**, then give Claude a list of each card's front text, picture link (or file name and link), and definition. Claude builds the `src` from each link and writes the cards.
+
 ## Image / Scenario Game layouts
 
 Each item in a `.salt-id-game` picks its layout from what you put in it, so a designer only changes the HTML. Items in one game can mix layouts. Every item still needs `data-term`, `data-wrong-one`, `data-wrong-two`, and a `.salt-id-explanation`, and a game needs 5–40 items.
