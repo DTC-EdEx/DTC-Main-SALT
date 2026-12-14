@@ -4093,10 +4093,20 @@
             announcement.setAttribute("aria-atomic", "true");
             root.append(footer, announcement);
             var index = 0;
+            // Text for screen readers, with each picture's alt text in place.
+            function faceText(el) {
+                if (!el) return "";
+                var copy = el.cloneNode(true);
+                copy.querySelectorAll("img").forEach(function (img) {
+                    var alt = (img.getAttribute("alt") || "").trim();
+                    img.replaceWith(document.createTextNode(alt ? " Image: " + alt + ". " : " "));
+                });
+                return copy.textContent.replace(/\s+/g, " ").replace(/\.(\s*\.)+/g, ".").replace(/[.\s]+$/, "");
+            }
             var labels = new Map(
                 cards.map(function (card) {
                     var title = card.querySelector(".salt-flip-front .salt-flip-copy");
-                    return [card, title ? title.textContent.trim() : "Learning card"];
+                    return [card, title ? faceText(title) || "Learning card" : "Learning card"];
                 })
             );
             function setFace(card, back) {
@@ -4117,7 +4127,7 @@
                     back
                         ? labels.get(card) +
                               ". Answer: " +
-                              (answer ? answer.textContent.trim() : "") +
+                              faceText(answer) +
                               ". Select to return."
                         : labels.get(card) + ". Select to reveal the answer."
                 );
