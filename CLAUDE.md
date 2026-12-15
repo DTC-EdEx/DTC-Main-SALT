@@ -21,13 +21,17 @@ free-range Development folder and Development sub-account in
 
 ## Who approves
 
-- **Only Trae Durtschi and Wes change this repository.** Designers send Trae
-  requests in Microsoft Teams instead of opening pull requests (see
+- **Only Trae Durtschi and Wes change this repository.** Designers send Wes
+  or Trae requests in Microsoft Teams instead of opening pull requests (see
   "Requests from designers" below). If a designer asks you to change SALT,
   don't open a pull request: help them write the request.
 - **Every change needs approval from Trae Durtschi or Wes** before it merges.
   GitHub enforces this through `.github/CODEOWNERS` and the `main` branch
-  ruleset.
+  ruleset. **For now, Jodie Ward is not a required approver.** Wes and Trae
+  message her in Microsoft Teams about accessibility concerns. When designers
+  are allowed to change their programs' code (the approval buddy process),
+  Jodie becomes a required approver for every change here, along with Wes or
+  Trae. Add her to `CODEOWNERS` and the ruleset then.
 - **Trae and Wes can each merge their own pull requests alone**, so work
   doesn't stop when one of them is out. GitHub never lets anyone approve their
   own pull request, so the ruleset lists them (repository admins) in its bypass
@@ -106,7 +110,8 @@ free-range Development folder and Development sub-account in
 4. **Accessibility is required, not optional:** WCAG 2.2 AA, works with
    keyboard only (Tab, Enter, Space, Esc), visible focus, screen-reader
    labels, and never color alone. Jodie Ward is the team's accessibility
-   expert. Flag anything uncertain for her in the pull request.
+   expert. List anything uncertain in the pull request, and remind Trae or
+   Wes to message Jodie about it in Teams.
 5. **Works in the Canvas mobile app and on a phone screen**, not just a
    computer browser.
 6. **`salt.js` loads once per page.** Never add code that assumes it can be
@@ -137,8 +142,9 @@ free-range Development folder and Development sub-account in
 
 ## Requests from designers
 
-Designers send Trae a message in Microsoft Teams. When Trae or Wes bring one
-into a session, it should include:
+Designers send Wes or Trae a message in Microsoft Teams. Wes or Trae make the
+change if it proves accessible, works on phones, and is useful for other
+programs. When Trae or Wes bring one into a session, it should include:
 
 - **A change to SALT's CSS or JavaScript:** a link to the Canvas page they're
   trying to change, a description of what should change, and a screenshot.
@@ -150,9 +156,9 @@ of the template). If something is missing, say what before changing code.
 
 ## Coming later: new components from designers (not in effect yet)
 
-In a few months the team **might** let designers add new components with the
-SALT look and feel to their programs. Nothing here applies until Trae or Wes
-update these files. The plan:
+In several months, designers will be able to make small changes to their own
+programs' CSS and JavaScript with the SALT look and feel. Nothing here applies
+until Trae or Wes update these files. The plan:
 
 1. A designer builds and tests the component in their Development
    sub-account (accessibility and phones).
@@ -160,10 +166,11 @@ update these files. The plan:
    feels like SALT, is accessible, works on phones, and is intuitive to use.
 3. **Claude Code checks it against this repository** so it doesn't clash
    with any SALT class, `data-` attribute, or script.
-4. It's merged into that program's folder in `dtc-programs`, with Jodie's
-   approval and Trae's or Wes's.
-5. If the team agrees other programs could use it, **Wes or Trae** adopt it
-   here: rename `salt-pilot-` to `salt-`, follow every rule above (scoped to
+4. With the buddy's sign-off, it's merged into that program's folder in
+   `dtc-programs`. The buddy's approval is the approval for a program.
+5. If the team agrees other programs could use it, it comes here with
+   **Jodie's approval plus Wes's or Trae's** (from then on, Jodie approves
+   every change to this repository). Wes or Trae adopt it: rename `salt-pilot-` to `salt-`, follow every rule above (scoped to
    `.salt-` classes, loads once, keyboard and screen-reader ready, phones
    and the Canvas app), add it to the showcase and README, and link the
    approvals in the pull request. Programs that had a copy then remove it,
