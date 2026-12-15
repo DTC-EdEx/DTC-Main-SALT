@@ -49,8 +49,9 @@
             }
         },
         "academic-development": {
-            "name": "Academic Development / Workplace Success",
+            "name": "Academic Development",
             "codes": [
+                "wksk",
                 "workplace-success"
             ],
             "primary": "#163969",
@@ -252,6 +253,9 @@
         },
         "lash-brow": {
             "name": "Lash and Brow",
+            "codes": [
+                "telb"
+            ],
             "primary": "#476f95",
             "light": "#c4d1dc",
             "pale": "#ebf1f7",

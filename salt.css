@@ -144,8 +144,9 @@
 }
 
 .salt-program-academic-development,
+.salt-program-wksk,
 .salt-program-workplace-success {
-    /* Academic Development / Workplace Success: the seven program colors */
+    /* Academic Development: the seven program colors */
     --salt-primary: #163969;
     --salt-secondary: #163969;
     --salt-light: #b9c9de;
@@ -653,7 +654,8 @@
     --salt-text-rgb: 38, 38, 38;
 }
 
-.salt-program-lash-brow {
+.salt-program-lash-brow,
+.salt-program-telb {
     /* Lash and Brow: the seven program colors */
     --salt-primary: #476f95;
     --salt-secondary: #476f95;
