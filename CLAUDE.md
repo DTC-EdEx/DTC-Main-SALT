@@ -92,9 +92,16 @@ free-range Development folder and Development sub-account in
   closest darker shade that passes.
 - `light`, `pale`, and `gray` can be worked out from the primary color the
   same way the existing programs' colors were. Say so in the pull request.
-- Program keys are short (`plumbing`, `hvac`, `electrical`) and become the page
-  class `salt-program-<key>`. After adding a program, record its class in that
-  program's `CLAUDE.md` in `DTC-EdEx/dtc-programs` (under "Colors").
+- Program keys are short (`plumbing`, `hvac`, `electrical`). Each program's
+  `codes` list adds more class names for the same colors: the **course code
+  first** (Plumbing = `tepl`, so `salt-program-tepl`), then any other names
+  (`cybersecurity` shares Information Technology's `teit`; `workplace-success`
+  shares Academic Development). **New pages use the course code.** The key
+  (`salt-program-plumbing`) keeps older pages working, so never remove a key
+  or a code. The build writes every name into `salt.css`, and into
+  `SALT_PROGRAM_KEYS` in `salt.js` (banners are named by key). After adding a
+  program, record its class in that program's `CLAUDE.md` in
+  `DTC-EdEx/dtc-programs` (under "Colors").
 
 ## Rules for changing SALT
 
