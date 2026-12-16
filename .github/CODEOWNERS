@@ -1,4 +1,7 @@
-# Every change to core SALT needs approval from Trae or Wes.
-# Turn on "Require review from Code Owners" in the main branch rules for this to be enforced.
-# TODO: replace @WES-GITHUB-USERNAME with Wes's real GitHub username.
-*    @DurtschiDTCLSA @WES-GITHUB-USERNAME
+# Who is asked to review every SALT change. GitHub requests these people
+# automatically. Since December 16, 2026, every change needs Jodie's approval
+# plus Trae's or Wes's; the "SALT approvals" check (.github/approvals/)
+# enforces that, because CODEOWNERS alone can't require two people.
+# TODO: replace the placeholders with real GitHub usernames (also in
+# .github/approvals/people.json).
+*    @DurtschiDTCLSA @WES-GITHUB-USERNAME @JODIE-GITHUB-USERNAME

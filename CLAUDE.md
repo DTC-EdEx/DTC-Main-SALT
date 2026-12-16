@@ -25,22 +25,23 @@ free-range Development folder and Development sub-account in
   or Trae requests in Microsoft Teams instead of opening pull requests (see
   "Requests from designers" below). If a designer asks you to change SALT,
   don't open a pull request: help them write the request.
-- **Every change needs approval from Trae Durtschi or Wes** before it merges.
-  GitHub enforces this through `.github/CODEOWNERS` and the `main` branch
-  ruleset. **For now, Jodie Ward is not a required approver.** Wes and Trae
-  message her in Microsoft Teams about accessibility concerns, including new
-  components proposed at team meetings. (The approval buddy process was
-  dropped on December 16, 2026; if Jodie becomes a required approver later,
-  add her to `CODEOWNERS` and the ruleset then.)
-- **Trae and Wes can each merge their own pull requests alone**, so work
-  doesn't stop when one of them is out. GitHub never lets anyone approve their
-  own pull request, so the ruleset lists them (repository admins) in its bypass
-  list, "for pull requests only." They check "Merge without waiting for
-  requirements to be met" on the merge button. Everyone else waits for one of
-  them to approve.
+- **Every change needs two sign-offs** (Trae and Wes, December 16, 2026):
+  **Jodie Ward's approval** (accessibility) **plus Trae or Wes**, who either
+  wrote the change or approved it. This covers every change, including small
+  fixes, accent colors, and documentation. The **SALT approvals** check
+  (`.github/approvals/check.js`, with `.github/approvals/people.json`) and the
+  `main` branch ruleset enforce it. `CODEOWNERS` asks all three for a review.
+- **Trae or Wes write most changes**, so in practice Jodie's approval is the
+  one each pull request waits for. Ask her under "Reviewers," and send her
+  the Canvas link (Beta or a Development sub-account) where she can try it,
+  plus anything uncertain for accessibility, in the pull request.
+- **Emergencies only:** if SALT is breaking Canvas pages and Jodie can't be
+  reached, Trae or Wes may bypass-merge a fix ("Merge without waiting for
+  requirements to be met"). Say "Emergency" in the pull request, and Jodie
+  reviews it afterward. Never bypass for ordinary changes.
 - Pull requests Claude opens show up under the GitHub account of the person
-  running the session, so that person can't approve them, only bypass-merge
-  them (Trae or Wes) or ask the other to approve.
+  running the session, so that person can't approve them. Request Jodie as
+  a reviewer when opening one.
 - Always work on a branch and open a pull request. Never push to `main`.
 - In the pull request, say what changed, which components or programs it
   affects, and how it was tested. Fill in `.github/pull_request_template.md`.
@@ -116,9 +117,8 @@ free-range Development folder and Development sub-account in
    `<div>`/`<span>`, and `salt.js` turns them into accessible controls.
 4. **Accessibility is required, not optional:** WCAG 2.2 AA, works with
    keyboard only (Tab, Enter, Space, Esc), visible focus, screen-reader
-   labels, and never color alone. Jodie Ward is the team's accessibility
-   expert. List anything uncertain in the pull request, and remind Trae or
-   Wes to message Jodie about it in Teams.
+   labels, and never color alone. Jodie Ward approves every change. List
+   anything uncertain in the pull request for her.
 5. **Works in the Canvas mobile app and on a phone screen**, not just a
    computer browser.
 6. **`salt.js` loads once per page.** Never add code that assumes it can be
@@ -189,5 +189,5 @@ When Trae or Wes bring an approved proposal into a session:
    doesn't clash with any SALT class, `data-` attribute, or script.
 3. Add it to the showcase and README, and put the proposal details and the
    team meeting date in the pull request ("Request" section).
-4. Offer to test in Beta first. Remind Trae or Wes to message Jodie in Teams
-   about anything uncertain for accessibility.
+4. Offer to test in Beta first, and request Jodie's review (she approves
+   every change here).
