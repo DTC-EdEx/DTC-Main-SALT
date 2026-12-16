@@ -28,10 +28,10 @@ free-range Development folder and Development sub-account in
 - **Every change needs approval from Trae Durtschi or Wes** before it merges.
   GitHub enforces this through `.github/CODEOWNERS` and the `main` branch
   ruleset. **For now, Jodie Ward is not a required approver.** Wes and Trae
-  message her in Microsoft Teams about accessibility concerns. When designers
-  are allowed to change their programs' code (the approval buddy process),
-  Jodie becomes a required approver for every change here, along with Wes or
-  Trae. Add her to `CODEOWNERS` and the ruleset then.
+  message her in Microsoft Teams about accessibility concerns, including new
+  components proposed at team meetings. (The approval buddy process was
+  dropped on December 16, 2026; if Jodie becomes a required approver later,
+  add her to `CODEOWNERS` and the ruleset then.)
 - **Trae and Wes can each merge their own pull requests alone**, so work
   doesn't stop when one of them is out. GitHub never lets anyone approve their
   own pull request, so the ruleset lists them (repository admins) in its bypass
@@ -161,24 +161,33 @@ programs. When Trae or Wes bring one into a session, it should include:
 Put the Canvas link and description in the pull request ("Request" section
 of the template). If something is missing, say what before changing code.
 
-## Coming later: new components from designers (not in effect yet)
+## New components proposed by designers (team meeting)
 
-In several months, designers will be able to make small changes to their own
-programs' CSS and JavaScript with the SALT look and feel. Nothing here applies
-until Trae or Wes update these files. The plan:
+**Decided by Wes and Trae, December 16, 2026.** There is no approval buddy
+process (it may come back later). If a designer believes a page needs
+something new, it probably helps other programs too, so it comes **here**
+for everyone, not into one program's code. This should be **rare**: SALT
+stays a small, steady library, not a stream of tweaks. Small fixes to an
+existing component are ordinary requests (above).
 
-1. A designer builds and tests the component in their Development
-   sub-account (accessibility and phones).
-2. Their **approval buddy** (another designer) checks that it looks and
-   feels like SALT, is accessible, works on phones, and is intuitive to use.
-3. **Claude Code checks it against this repository** so it doesn't clash
-   with any SALT class, `data-` attribute, or script.
-4. With the buddy's sign-off, it's merged into that program's folder in
-   `dtc-programs`. The buddy's approval is the approval for a program.
-5. If the team agrees other programs could use it, it comes here with
-   **Jodie's approval plus Wes's or Trae's** (from then on, Jodie approves
-   every change to this repository). Wes or Trae adopt it: rename `salt-pilot-` to `salt-`, follow every rule above (scoped to
-   `.salt-` classes, loads once, keyboard and screen-reader ready, phones
-   and the Canvas app), add it to the showcase and README, and link the
-   approvals in the pull request. Programs that had a copy then remove it,
-   so it doesn't load twice.
+The designer's side (in `dtc-programs`, "Proposing a new SALT component"):
+they build it in their Development folder with `salt-pilot-` names, Claude
+runs the SALT check, they test it for accessibility and phones, and they
+present it at a team meeting. The team suggests changes, and the designer
+makes them.
+
+When Trae or Wes bring an approved proposal into a session:
+
+1. Check that the proposal has the **Canvas link** in the designer's
+   Development sub-account, **what the learner does with it**, **which
+   programs** could use it, **what was tested**, and the **team meeting
+   date**. If something is missing, say what before changing code.
+2. Read the component from the designer's Development folder in
+   `dtc-programs`. Adopt it here: rename `salt-pilot-` to `salt-`, and
+   follow every rule above (scoped to `.salt-` classes, loads once, keyboard
+   and screen-reader ready, text fit, phones and the Canvas app). Check it
+   doesn't clash with any SALT class, `data-` attribute, or script.
+3. Add it to the showcase and README, and put the proposal details and the
+   team meeting date in the pull request ("Request" section).
+4. Offer to test in Beta first. Remind Trae or Wes to message Jodie in Teams
+   about anything uncertain for accessibility.
