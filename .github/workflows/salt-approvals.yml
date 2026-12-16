@@ -1,0 +1,48 @@
+# SALT approvals: every change needs Jodie's approval plus Trae's or Wes's
+# (see .github/approvals/check.js and CLAUDE.md, "Who approves").
+#
+# pull_request_target runs this file and check.js from main, never from the
+# pull request, so a pull request can't change the check that judges it.
+# Nothing from the pull request is run; only its reviews are read.
+name: SALT approvals
+
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened, ready_for_review]
+  pull_request_review:
+    types: [submitted, dismissed]
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  salt-approvals:
+    name: SALT approvals
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get main's check (read only)
+        env:
+          REPO: ${{ github.repository }}
+          BASE_REF: ${{ github.event.pull_request.base.ref }}
+        run: |
+          git init -q repo
+          cd repo
+          git remote add origin "https://github.com/${REPO}.git"
+          git fetch --no-tags -q --depth 1 origin "${BASE_REF}"
+          git checkout -q FETCH_HEAD
+
+      - name: Get the pull request's reviews (read only)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          curl -sSf -H "Authorization: Bearer ${GH_TOKEN}" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${REPO}/pulls/${PR_NUMBER}/reviews?per_page=100" > reviews.json
+
+      - name: Check approvals
+        working-directory: repo
+        env:
+          AUTHOR: ${{ github.event.pull_request.user.login }}
+        run: node .github/approvals/check.js "$AUTHOR" ../reviews.json
