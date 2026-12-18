@@ -219,6 +219,10 @@ Only one pop-up is open at a time. With reduced motion, the dot grows instead of
 
 **Avoid** dots inside flip cards, tabs labels, or other buttons (one click can't do two things), and more than a few dots per paragraph.
 
+## Key takeaway cards
+
+Put two to four `.salt-achievement` cards in a `.salt-achievement-grid` inside a `.salt-achievement-recap` (copy the "Key Takeaways" section of the showcase). When the cards scroll into view, they start face down and flip over one at a time. The section around them can have any `id`. Older pages that use `id="salt-elements-wrapup"` work the same way. The flip happens on its own: it adds no extra stops for the Tab key, and screen readers always read the takeaway text. For people whose device is set to reduce motion, the cards show face up from the start.
+
 ## Text that doesn't fit
 
 Most SALT components grow to fit their text. A few have a fixed size: **flip card faces** and the **image game's scenario-and-picture window**. In those, SALT fits the text automatically:
