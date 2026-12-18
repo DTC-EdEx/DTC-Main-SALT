@@ -1,5 +1,5 @@
 {
     "_how": "Who must approve SALT changes (read by .github/approvals/check.js). GitHub usernames, not names. Only Trae or Wes change this file. Decided December 16, 2026: every change needs Jodie's approval plus Trae's or Wes's (as author or approver).",
-    "accessibility": "JODIE-GITHUB-USERNAME",
-    "admins": ["DurtschiDTCLSA", "WES-GITHUB-USERNAME"]
+    "accessibility": "JodieWard",
+    "admins": ["DurtschiDTCLSA", "Wes-Turner-DTC"]
 }
