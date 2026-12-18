@@ -31,6 +31,12 @@ free-range Development folder and Development sub-account in
   fixes, accent colors, and documentation. The **SALT approvals** check
   (`.github/approvals/check.js`, with `.github/approvals/people.json`) and the
   `main` branch ruleset enforce it. `CODEOWNERS` asks all three for a review.
+  The check runs on `pull_request_target`, which GitHub blocks in public
+  repositories since December 2, 2026 unless an Actions policy allows it.
+  The repository's policy (Settings → Actions → Policies) allows
+  `pull_request_target` and `pull_request_review` for
+  `.github/workflows/salt-approvals.yml`. If the check shows "startup
+  failure," check that policy first.
 - **Trae or Wes write most changes**, so in practice Jodie's approval is the
   one each pull request waits for. Ask her under "Reviewers," and send her
   the Canvas link (Beta or a Development sub-account) where she can try it,
