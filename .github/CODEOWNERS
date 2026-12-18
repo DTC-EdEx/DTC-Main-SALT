@@ -2,6 +2,6 @@
 # automatically. Since December 16, 2026, every change needs Jodie's approval
 # plus Trae's or Wes's; the "SALT approvals" check (.github/approvals/)
 # enforces that, because CODEOWNERS alone can't require two people.
-# TODO: replace the placeholders with real GitHub usernames (also in
+# Trae = DurtschiDTCLSA, Wes = Wes-Turner-DTC, Jodie = JodieWard (also in
 # .github/approvals/people.json).
-*    @DurtschiDTCLSA @WES-GITHUB-USERNAME @JODIE-GITHUB-USERNAME
+*    @DurtschiDTCLSA @Wes-Turner-DTC @JodieWard
