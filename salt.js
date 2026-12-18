@@ -4882,13 +4882,24 @@
     else start();
 })();
 
-/* KEY TAKEAWAYS — card reveal (#salt-elements-wrapup) */
+/* KEY TAKEAWAYS — card reveal.
+   Runs for every .salt-achievement-recap, so a page can give its wrap-up
+   section any id. Sections with id="salt-elements-wrapup" (older pages)
+   keep working exactly as before. */
 (function () {
     "use strict";
     if (window.SALTWrapupReveal) return;
     var initialized = new WeakSet();
     function initialize() {
-        document.querySelectorAll(".salt-page #salt-elements-wrapup").forEach(function (section) {
+        var containers = Array.from(
+            document.querySelectorAll(".salt-page #salt-elements-wrapup")
+        );
+        document
+            .querySelectorAll(".salt-page .salt-achievement-recap")
+            .forEach(function (recap) {
+                if (!recap.closest("#salt-elements-wrapup")) containers.push(recap);
+            });
+        containers.forEach(function (section) {
             if (
                 initialized.has(section) ||
                 section.closest('[contenteditable="true"], .mce-content-body')
@@ -4998,7 +5009,7 @@
             if (media.addEventListener) media.addEventListener("change", changed);
         });
     }
-    window.SALTWrapupReveal = { initialize: initialize, version: "1.0" };
+    window.SALTWrapupReveal = { initialize: initialize, version: "1.1" };
     function start() {
         initialize();
         new MutationObserver(function (records) {
@@ -5007,8 +5018,10 @@
                     return Array.from(r.addedNodes).some(function (el) {
                         return (
                             el.nodeType === 1 &&
-                            (el.matches("#salt-elements-wrapup, .salt-achievement, .salt-page") ||
-                                el.querySelector("#salt-elements-wrapup"))
+                            (el.matches(
+                                "#salt-elements-wrapup, .salt-achievement-recap, .salt-achievement, .salt-page"
+                            ) ||
+                                el.querySelector("#salt-elements-wrapup, .salt-achievement-recap"))
                         );
                     });
                 })

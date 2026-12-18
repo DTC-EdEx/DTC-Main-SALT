@@ -8167,7 +8167,7 @@ dialog.salt-card-dialog::backdrop {
 }
 
 /* Automatic, one-way takeaway flips. No added keyboard stops or click handlers. */
-.salt-page #salt-elements-wrapup .salt-achievement.salt-award-flip {
+.salt-page :is(#salt-elements-wrapup, .salt-achievement-recap) .salt-achievement.salt-award-flip {
     display: grid;
     padding: 0;
     background: transparent;
@@ -8176,7 +8176,7 @@ dialog.salt-card-dialog::backdrop {
     perspective: 1200px;
     overflow: visible;
 }
-.salt-page #salt-elements-wrapup .salt-award-back {
+.salt-page :is(#salt-elements-wrapup, .salt-achievement-recap) .salt-award-back {
     grid-area: 1 / 1;
     display: flex;
     flex-direction: column;
@@ -8189,7 +8189,7 @@ dialog.salt-card-dialog::backdrop {
     border-radius: 12px;
     box-shadow: 0 8px 22px rgba(var(--salt-text-rgb), 0.18);
 }
-.salt-page #salt-elements-wrapup .salt-award-front {
+.salt-page :is(#salt-elements-wrapup, .salt-achievement-recap) .salt-award-front {
     display: none;
     grid-area: 1 / 1;
     box-sizing: border-box;
@@ -8201,14 +8201,14 @@ dialog.salt-card-dialog::backdrop {
     color: #35270b;
     text-align: center;
 }
-.salt-page #salt-elements-wrapup .salt-award-front-label {
+.salt-page :is(#salt-elements-wrapup, .salt-achievement-recap) .salt-award-front-label {
     display: block;
     font-size: 1.35rem;
     font-weight: 800;
     line-height: 1.4;
     color: #35270b;
 }
-.salt-page #salt-elements-wrapup .salt-award-front-emblem {
+.salt-page :is(#salt-elements-wrapup, .salt-achievement-recap) .salt-award-front-emblem {
     display: grid;
     place-items: center;
     width: 70px;
@@ -8219,55 +8219,55 @@ dialog.salt-card-dialog::backdrop {
     font-size: 32px;
     color: #5c4210;
 }
-.salt-page #salt-elements-wrapup .salt-award-front-hint {
+.salt-page :is(#salt-elements-wrapup, .salt-achievement-recap) .salt-award-front-hint {
     display: block;
     margin-top: 12px;
     font-size: 0.9rem;
     color: #5c4210;
 }
 /* Both faces size the card, avoiding layout jumps and clipped definitions. */
-.salt-page #salt-elements-wrapup.salt-wrap-reveal-ready .salt-award-front {
+.salt-page :is(#salt-elements-wrapup, .salt-achievement-recap).salt-wrap-reveal-ready .salt-award-front {
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     transform: rotateY(0deg);
 }
-.salt-page #salt-elements-wrapup.salt-wrap-reveal-ready .salt-award-back {
+.salt-page :is(#salt-elements-wrapup, .salt-achievement-recap).salt-wrap-reveal-ready .salt-award-back {
     transform: rotateY(180deg);
 }
-.salt-page #salt-elements-wrapup.salt-wrap-reveal-ready :is(.salt-award-front, .salt-award-back) {
+.salt-page :is(#salt-elements-wrapup, .salt-achievement-recap).salt-wrap-reveal-ready :is(.salt-award-front, .salt-award-back) {
     backface-visibility: hidden;
     -webkit-backface-visibility: hidden;
     transition: transform 850ms cubic-bezier(0.2, 0.65, 0.3, 1);
 }
-.salt-page #salt-elements-wrapup.salt-wrap-reveal-ready .salt-award-revealed .salt-award-front {
+.salt-page :is(#salt-elements-wrapup, .salt-achievement-recap).salt-wrap-reveal-ready .salt-award-revealed .salt-award-front {
     transform: rotateY(-180deg);
 }
-.salt-page #salt-elements-wrapup.salt-wrap-reveal-ready .salt-award-revealed .salt-award-back {
+.salt-page :is(#salt-elements-wrapup, .salt-achievement-recap).salt-wrap-reveal-ready .salt-award-revealed .salt-award-back {
     transform: rotateY(0deg);
 }
 @media (prefers-reduced-motion: reduce) {
-    .salt-page #salt-elements-wrapup.salt-wrap-reveal-ready .salt-award-front {
+    .salt-page :is(#salt-elements-wrapup, .salt-achievement-recap).salt-wrap-reveal-ready .salt-award-front {
         display: none;
     }
-    .salt-page #salt-elements-wrapup.salt-wrap-reveal-ready .salt-award-back {
+    .salt-page :is(#salt-elements-wrapup, .salt-achievement-recap).salt-wrap-reveal-ready .salt-award-back {
         transform: none;
     }
     .salt-page
-        #salt-elements-wrapup.salt-wrap-reveal-ready
+        :is(#salt-elements-wrapup, .salt-achievement-recap).salt-wrap-reveal-ready
         :is(.salt-award-front, .salt-award-back) {
         transition: none;
     }
 }
 @media (forced-colors: active) {
-    .salt-page #salt-elements-wrapup .salt-award-front,
-    .salt-page #salt-elements-wrapup .salt-award-back {
+    .salt-page :is(#salt-elements-wrapup, .salt-achievement-recap) .salt-award-front,
+    .salt-page :is(#salt-elements-wrapup, .salt-achievement-recap) .salt-award-back {
         background: Canvas;
         color: CanvasText;
         border: 2px solid CanvasText;
     }
-    .salt-page #salt-elements-wrapup .salt-award-front :is(span, div) {
+    .salt-page :is(#salt-elements-wrapup, .salt-achievement-recap) .salt-award-front :is(span, div) {
         color: CanvasText;
     }
 }
@@ -8418,11 +8418,11 @@ dialog.salt-card-dialog::backdrop {
     height: auto !important;
     box-sizing: border-box !important;
 }
-.salt-page #salt-elements-wrapup .salt-achievement.salt-award-flip {
+.salt-page :is(#salt-elements-wrapup, .salt-achievement-recap) .salt-achievement.salt-award-flip {
     align-items: stretch !important;
 }
-.salt-page #salt-elements-wrapup .salt-award-front,
-.salt-page #salt-elements-wrapup .salt-award-back {
+.salt-page :is(#salt-elements-wrapup, .salt-achievement-recap) .salt-award-front,
+.salt-page :is(#salt-elements-wrapup, .salt-achievement-recap) .salt-award-back {
     align-self: stretch !important;
     height: auto !important;
 }
