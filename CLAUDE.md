@@ -25,23 +25,29 @@ free-range Development folder and Development sub-account in
   or Trae requests in Microsoft Teams instead of opening pull requests (see
   "Requests from designers" below). If a designer asks you to change SALT,
   don't open a pull request: help them write the request.
-- **Every change needs two sign-offs** (Trae and Wes, December 16, 2026):
-  **Jodie Ward's approval** (accessibility) **plus Trae or Wes**, who either
-  wrote the change or approved it. This covers every change, including small
-  fixes, accent colors, and documentation. The **SALT approvals** check
-  (`.github/approvals/check.js`, with `.github/approvals/people.json`) and the
-  `main` branch ruleset enforce it. `CODEOWNERS` asks all three for a review.
-- **Trae or Wes write most changes**, so in practice Jodie's approval is the
-  one each pull request waits for. Ask her under "Reviewers," and send her
-  the Canvas link (Beta or a Development sub-account) where she can try it,
-  plus anything uncertain for accessibility, in the pull request.
-- **Emergencies only:** if SALT is breaking Canvas pages and Jodie can't be
-  reached, Trae or Wes may bypass-merge a fix ("Merge without waiting for
-  requirements to be met"). Say "Emergency" in the pull request, and Jodie
-  reviews it afterward. Never bypass for ordinary changes.
+- **For now, Jodie's approval is not required to merge** (Trae, December 22,
+  2026). The instructions and small details here are still changing often,
+  and most of those changes don't need an accessibility review. Trae or Wes
+  write or approve each change, and either may merge without Jodie.
+- **New components still get Jodie's review.** A new component needs: the
+  Canvas page link where it was built (a Development sub-account or Beta),
+  then **Jodie's approval** (accessibility), then **Trae's or Wes's**. Ask
+  her under "Reviewers" and put the Canvas link in the pull request, plus
+  anything uncertain for accessibility. For other changes, asking Jodie is
+  optional: do it when a change affects how learners use a component
+  (keyboard, screen readers, color, focus).
+- **The SALT approvals check** (`.github/approvals/check.js`, with
+  `.github/approvals/people.json`) still runs on every pull request and
+  shows whether Jodie and Trae or Wes have approved. It is **not a required
+  check** right now, so a red X there doesn't block merging. `CODEOWNERS`
+  still asks Trae, Wes, and Jodie for a review. The check runs on
+  `pull_request_target`, which GitHub blocks in public repositories unless
+  an Actions policy allows it (Settings → Actions → Policies, set up for
+  `.github/workflows/salt-approvals.yml`). If the check shows "startup
+  failure," look at that policy first.
 - Pull requests Claude opens show up under the GitHub account of the person
-  running the session, so that person can't approve them. Request Jodie as
-  a reviewer when opening one.
+  running the session, so that person can't approve them. For a new
+  component, request Jodie as a reviewer when opening one.
 - Always work on a branch and open a pull request. Never push to `main`.
 - In the pull request, say what changed, which components or programs it
   affects, and how it was tested. Fill in `.github/pull_request_template.md`.
@@ -117,7 +123,7 @@ free-range Development folder and Development sub-account in
    `<div>`/`<span>`, and `salt.js` turns them into accessible controls.
 4. **Accessibility is required, not optional:** WCAG 2.2 AA, works with
    keyboard only (Tab, Enter, Space, Esc), visible focus, screen-reader
-   labels, and never color alone. Jodie Ward approves every change. List
+   labels, and never color alone. Jodie Ward reviews new components. List
    anything uncertain in the pull request for her.
 5. **Works in the Canvas mobile app and on a phone screen**, not just a
    computer browser.
@@ -190,4 +196,4 @@ When Trae or Wes bring an approved proposal into a session:
 3. Add it to the showcase and README, and put the proposal details and the
    team meeting date in the pull request ("Request" section).
 4. Offer to test in Beta first, and request Jodie's review (she approves
-   every change here).
+   every new component).
